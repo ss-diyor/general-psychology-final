@@ -175,6 +175,12 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 @media(max-width:340px){.home svg{display:none}}
 @media(min-width:1000px){.tb{padding:22px 28px 6px;margin-bottom:16px}.tb::before{inset:16px 16px 0}}
 @media(max-width:400px){.tb{gap:5px}#bLang{width:42px;padding:0}#bLang svg{display:none}}
+/* unfinished test */
+.live{background:var(--acs);border-radius:14px;padding:16px;margin-top:14px}
+.live h2{margin:0}.live .mu{margin-top:2px}
+.live .bar{margin:12px 0 14px;background:var(--card)}
+.live-b{display:flex;gap:10px;align-items:center}.live-b .btn{flex:1}.live-b .ib{flex:none}
+@media (min-width:1000px){.live-b .btn{flex:0 1 260px}}
 .upd{display:flex;gap:12px;align-items:flex-start;background:var(--acs);border:0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
 .upd-ic{flex:none;display:inline-flex;align-self:center;color:var(--ac)}.upd-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .upd-body{flex:1;min-width:0;font-size:.92rem}
@@ -257,6 +263,10 @@ a.btn{text-decoration:none}
 <h1 data-i="title" id="title1" style="user-select:none"></h1>
 <div class="mu" id="sub"></div>
 <div class="mu" id="apNote" style="margin-top:4px"></div>
+<div class="live" id="live" hidden="">
+<h2 data-i="liveT"></h2><div class="mu" id="liveM"></div>
+<div class="bar"><i id="liveP"></i></div>
+<div class="live-b"><button class="btn" id="liveGo" data-i="liveGo"></button><button class="ib" id="liveDel" data-al="liveDel"></button></div></div>
 <div class="mode"><h2 data-i="modeA"></h2><div class="mu" data-i="modeAd"></div>
 <button class="btn full" id="goFull" data-i="goFull"></button></div>
 <div class="mode"><h2 data-i="modeB"></h2><div class="mu" data-i="modeBd"></div>
@@ -430,7 +440,7 @@ en:{allSubj:'All subjects',yQuit:'Quit',yDel:'Delete',yClear:'Clear',yGo:'Contin
 modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
 modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. Smart selection: questions you have not seen yet or got wrong come up more often, and questions from your last tests come up less.',range:'questions (1–{0})',goRand:'Start random test',
 instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
-back:'Back',next:'Next',finish:'Finish',quit:'Quit to menu',quitQ:'Quit this test? Progress will be lost.',pos:'Question {0} / {1}',
+back:'Back',next:'Next',finish:'Finish',quit:'Quit to menu',quitQ:'Quit this test?',quitS:'Quit this test? Your answers are saved, so you can continue later.',liveT:'Unfinished test',liveM:'{0}: {1} of {2} answered. Saved {3}',liveGo:'Continue test',liveDel:'Delete the saved test',liveDelQ:'Delete the saved test? Your {0} of {1} answers will be lost.',liveNewQ:'Start a new test? It will replace your unfinished test ({0} of {1} answered).',yStart:'Start',pos:'Question {0} / {1}',
 unans:'Finish the test? Unanswered questions: {0}.',
 yourResult:'Your result',correct:'correct',wrong:'wrong',skipped:'skipped',newTest:'New test',retry:'Retry mistakes',
 fAll:'All',fWrong:'Wrong / skipped',fCorrect:'Correct',saved:'Result saved to your profile history.',
@@ -458,7 +468,7 @@ subtitle:'Umumiy psixologiya · Yakuniy nazorat · {0} ta savol',
 modeA:'A rejim: To‘liq test',modeAd:'Barcha savollar asl tartibda.',goFull:'To‘liq testni boshlash',
 modeB:'B rejim: Tasodifiy test',modeBd:'Savollar sonini tanlang. Aqlli tanlov: hali ishlamagan va xato qilgan savollaringiz ko‘proq, oxirgi testlaringizdagi savollar esa kamroq tushadi.',range:'ta savol (1–{0})',goRand:'Tasodifiy testni boshlash',
 instant:'Har bir savoldan keyin to‘g‘ri javobni darhol ko‘rsatish',errCount:'1 dan {0} gacha butun son kiriting.',
-back:'Orqaga',next:'Keyingi',finish:'Yakunlash',quit:'Menyuga chiqish',quitQ:'Testdan chiqasizmi? Natijalar saqlanmaydi.',pos:'Savol {0} / {1}',
+back:'Orqaga',next:'Keyingi',finish:'Yakunlash',quit:'Menyuga chiqish',quitQ:'Testdan chiqasizmi?',quitS:'Testdan chiqasizmi? Javoblaringiz saqlanadi, keyin shu joydan davom ettirasiz.',liveT:'Tugallanmagan test',liveM:'{0}: {2} ta savoldan {1} tasiga javob berilgan. Saqlangan vaqti: {3}',liveGo:'Testni davom ettirish',liveDel:'Saqlangan testni o‘chirish',liveDelQ:'Saqlangan test o‘chirilsinmi? {1} ta savoldan {0} tasiga bergan javobingiz yo‘qoladi.',liveNewQ:'Yangi test boshlaysizmi? U tugallanmagan testingiz o‘rnini egallaydi ({1} ta savoldan {0} tasi ishlangan).',yStart:'Boshlash',pos:'Savol {0} / {1}',
 unans:'Testni yakunlaysizmi? {0} ta savolga javob berilmagan.',
 yourResult:'Natijangiz',correct:'to‘g‘ri',wrong:'noto‘g‘ri',skipped:'o‘tkazib yuborilgan',newTest:'Yangi test',retry:'Xatolar ustida ishlash',
 fAll:'Hammasi',fWrong:'Xato va o‘tkazilganlar',fCorrect:'To‘g‘ri',saved:'Natija profil tarixiga saqlandi.',
@@ -508,7 +518,7 @@ const show=id=>{if(!me()&&id!=='setup'){openSetup(null);return}
  $('bSearch').classList.toggle('on',id==='search');$('bProfile').classList.toggle('on',id==='profile');
  $('bProfile').setAttribute('aria-label',t(id==='profile'?'aExit':'aProfile'));
  const lock=id==='quiz'||id==='setup'||id==='admin'||id==='aedit';$('bSearch').hidden=lock;$('bProfile').hidden=lock;$('bHome').hidden=lock&&id!=='setup';
- if(id==='start')updateWho();if(id==='profile')renderProfile();if(id==='admin')renderAdmin()};
+ if(id==='start'){updateWho();renderLive()}if(id==='profile')renderProfile();if(id==='admin')renderAdmin()};
 /* crypto-strength random number in (0,1) */
 const rand=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return(a[0]+1)/4294967297}catch(e){return Math.random()||1e-9}};
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(rand()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
@@ -522,7 +532,7 @@ function applyLang(){
  $('bLang').setAttribute('aria-label',lang==='uz'?'Language: Oʻzbekcha':'Language: English');
  buildStart();
  $('bProfile').setAttribute('aria-label',t(cur==='profile'?'aExit':'aProfile'));
- if(cur==='start')updateWho();
+ if(cur==='start'){updateWho();renderLive()}
  if(cur==='quiz')render();
  if(cur==='result'){resultText();review()}
  if(cur==='profile')renderProfile();
@@ -538,11 +548,11 @@ $('bLang').onclick=()=>{lang=lang==='uz'?'en':'uz';store.set('ps-lang',lang);app
 function buildStart(){$('cnt').max=BANK.length;$('chips').innerHTML='';
  [10,20,30,50,100].filter(n=>n<=BANK.length).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>$('cnt').value=n;$('chips').appendChild(b)});
  $('sub').textContent=t('subtitle',BANK.length);{const nu=BANK.filter(x=>x.u).length;$('modeQ').hidden=!nu;$('modeCd').innerHTML='<span class="sw"></span>'+esc(t('modeCd',nu));$('goQ').textContent=t('goQ',nu)}{const na=BANK.filter(x=>x.a).length;$('apNote').hidden=!na;$('apNote').innerHTML=na?'<span class="sw"></span>'+esc(t('apNote',na,BANK.filter(x=>x.u).length,na-BANK.filter(x=>x.u).length)):''}$('rng').textContent=t('range',BANK.length)}
-$('goFull').onclick=()=>begin(BANK.slice(),'full');
-$('goQ').onclick=()=>begin(BANK.filter(x=>x.u),'qmark');
+$('goFull').onclick=()=>newTest(()=>begin(BANK.slice(),'full'));
+$('goQ').onclick=()=>newTest(()=>begin(BANK.filter(x=>x.u),'qmark'));
 $('goRand').onclick=()=>{const n=parseInt($('cnt').value,10);
  if(!Number.isInteger(n)||n<1||n>BANK.length){$('err').textContent=t('errCount',BANK.length);return}
- $('err').textContent='';begin(shuffle(pickRandom(n)),'random')};
+ $('err').textContent='';newTest(()=>begin(shuffle(pickRandom(n)),'random'))};
 
 /* Smart random (Mode B): weighted sampling without replacement (Efraimidis-Spirakis).
    Unseen questions and questions often answered wrong get a higher weight;
@@ -579,8 +589,8 @@ $('dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat)e.preventDe
 /* ans[i] = original option index (0-3); the displayed letter is its position in x.ord */
 const LAST=/^(barcha javoblar|to[‘'’]?g[‘'’]?ri javob (yo|beril))/i;
 function optOrder(o){const a=shuffle(o.map((_,k)=>k)),l=k=>LAST.test(o[k]);return[...a.filter(k=>!l(k)),...a.filter(l)]}
-function begin(list,name){set=list.map(x=>({...x,ord:optOrder(x.o)}));ans=new Array(set.length).fill(null);i=0;label=name;instant=$('instant').checked;show('quiz');statBegin();
- $('dots').innerHTML='';set.forEach((_,k)=>{const d=document.createElement('button');d.className='dot';d.textContent=k+1;d.onclick=()=>{i=k;render()};$('dots').appendChild(d)});render();window.scrollTo(0,0)}
+function begin(list,name){set=list.map(x=>({...x,ord:optOrder(x.o)}));ans=new Array(set.length).fill(null);i=0;label=name;instant=$('instant').checked;show('quiz');statBegin();openQuiz()}
+function openQuiz(){$('dots').innerHTML='';set.forEach((_,k)=>{const d=document.createElement('button');d.className='dot';d.textContent=k+1;d.onclick=()=>{i=k;render()};$('dots').appendChild(d)});render();window.scrollTo(0,0)}
 /* Auto-advance: after a correct answer show it briefly, then open the next question.
    Only when answers are shown immediately (otherwise moving on would reveal that the answer was right),
    and never past the last question. Any re-render (Back, Next, dots, keys) cancels the pending move. */
@@ -588,7 +598,7 @@ const AUTO_MS=800,AUTO_EX_MS=2000;/* longer when an explanation is shown */let a
 function answer(k){ans[i]=k;render();
  {const b=$('opts').querySelector('.o[data-k="'+k+'"]');if(b)b.classList.add(instant&&!isOk(set[i],k)?'shake':'pop')}
  if(instant&&isOk(set[i],k)&&i<set.length-1)autoT=setTimeout(()=>{if(cur==='quiz'){i++;render()}},set[i].e?AUTO_EX_MS:AUTO_MS)}
-function render(){clearTimeout(autoT);const x=set[i],a=ans[i],locked=instant&&a!==null;
+function render(){clearTimeout(autoT);liveSave();const x=set[i],a=ans[i],locked=instant&&a!==null;
  $('mode').textContent=t('mode_'+label);$('pos').textContent=t('pos',i+1,set.length);
  $('pb').style.width=(ans.filter(v=>v!==null).length/set.length*100)+'%';
  $('qt').innerHTML=bnTag(x)+apTag(x)+fmt(x.q);
@@ -605,7 +615,36 @@ function goNext(){if(i<set.length-1){i++;render();return}
 $('prev').onclick=()=>{if(i>0){i--;render()}};
 $('next').onclick=goNext;
 $('finishHere').onclick=finishHere;
-$('quit').onclick=()=>{ask(t('quitQ'),{yes:'yQuit',danger:true},()=>{statLeave();show('start')})};
+$('quit').onclick=()=>{ask(t(ans.some(v=>v!==null)?'quitS':'quitQ'),{yes:'yQuit'},()=>{liveSave();statLeave();show('start')})};
+
+/* ---------- Unfinished test ----------
+   One per profile, saved after every step, so closing the page loses nothing.
+   Saved only once something is answered; removed when that test is finished.
+   Each answer keeps a fingerprint of its option text: if the bank changes meanwhile,
+   an answer whose option is no longer the same is asked again instead of being misread. */
+const LIVE_K='ps-live';let liveMem='';
+function liveAll(){try{const d=JSON.parse(store.get(LIVE_K)||liveMem||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch(e){return{}}}
+function livePut(id,v){const d=liveAll();if(v)d[id]=v;else delete d[id];liveMem=JSON.stringify(d);store.set(LIVE_K,liveMem)}
+function liveSave(){const pr=me();if(cur!=='quiz'||!pr||!run||ans.every(v=>v===null))return;
+ livePut(pr.id,{run:run.id,spent:Date.now()-run.t,t:Date.now(),label,instant,i,q:set.map((x,k)=>ans[k]===null?[x.id,x.ord]:[x.id,x.ord,ans[k],sig(x.o[ans[k]])])})}
+/* the saved test matched to the current bank, or null */
+function liveGet(){const pr=me(),d=pr&&liveAll()[pr.id];if(!d||!Array.isArray(d.q))return null;
+ try{const by=new Map(BANK.map(x=>[x.id,x])),L=[],A=[];let at=0;
+  d.q.forEach(([id,ord,a,h],k)=>{const x=by.get(id);if(!x)return;
+   const same=Array.isArray(ord)&&ord.length===x.o.length&&x.o.every((_,j)=>ord.includes(j));
+   if(k<=d.i)at=L.length;L.push({...x,ord:same?ord:optOrder(x.o)});A.push(Number.isInteger(a)&&x.o[a]!==undefined&&sig(x.o[a])===h?a:null)});
+  const done=A.filter(v=>v!==null).length;return done?{d,L,A,at,done}:null}catch(e){return null}}
+function renderLive(){const v=liveGet();$('live').hidden=!v;if(!v)return;
+ $('liveM').textContent=t('liveM',t('mode_'+v.d.label),v.done,v.L.length,fmtDate(v.d.t));
+ $('liveP').style.width=v.done/v.L.length*100+'%';$('liveDel').innerHTML=ICON_TRASH}
+$('liveGo').onclick=()=>{const v=liveGet();if(!v){renderLive();return}
+ set=v.L;ans=v.A;label=v.d.label;instant=!!v.d.instant;i=v.at;
+ /* open the next unanswered question; the current one may already be answered */
+ if(ans[i]!==null){let k=ans.indexOf(null,i);if(k<0)k=ans.indexOf(null);if(k>=0)i=k}
+ show('quiz');run={id:v.d.run,t:Date.now()-(v.d.spent||0)};openQuiz()};
+$('liveDel').onclick=()=>{const v=liveGet();if(v)ask(t('liveDelQ',v.done,v.L.length),{yes:'yDel',danger:true},()=>{livePut(me().id);renderLive()})};
+/* the saved test is replaced only by the first answer in the new one */
+function newTest(fn){const v=liveGet();if(v)ask(t('liveNewQ',v.done,v.L.length),{yes:'yStart'},fn);else fn()}
 
 /* ---------- Result ---------- */
 function resultText(){if(!lastRes)return;const{c,w,s,p,n,saved,partial,of}=lastRes;
@@ -617,7 +656,7 @@ function finish(limit){const n=limit||set.length;let c=0,w=0,s=0;
  for(let k=0;k<n;k++){const a=ans[k];if(a===null)s++;else if(isOk(set[k],a))c++;else w++}
  const p=Math.round(c/n*100),pr=me(),partial=n<set.length;let saved=false;
  if(pr){const rec={t:Date.now(),mode:label,total:n,c,w,s,p};if(partial){rec.partial=true;rec.of=set.length}trackStats(pr,n);pr.history.push(rec);saveDB();saved=true}
- statSend(partial?'Erta yakunlangan':'To‘liq',n,c,w,s);run=null;
+ statSend(partial?'Erta yakunlangan':'To‘liq',n,c,w,s);if(pr&&run&&(liveAll()[pr.id]||{}).run===run.id)livePut(pr.id);run=null;
  resN=n;lastRes={c,w,s,p,n,of:set.length,partial,saved};resultText();filter='all';review();show('result');window.scrollTo(0,0)}
 function finishHere(){let last=-1;ans.forEach((a,k)=>{if(a!==null)last=k});
  if(last<0){tell(t('fhNone'));return}
@@ -636,7 +675,7 @@ function review(){const list=set.slice(0,resN),nOk=list.filter((x,k)=>isOk(x,ans
  <div class="rc-a">${a===null?'':row(ok?good:'no','yourAns',fmt(x.o[a]))}${ok?'':row(good,corr.length>1?'corrAnsP':'corrAns',corr.map(fmt).join(' / '))}</div>${x.e?exBox(x.e):''}</article>`}).join('')||`<div class="empty">${t('nothing')}</div>`}
 document.querySelectorAll('.tabs .chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;review()});
 $('again').onclick=()=>show('start');
-$('retryW').onclick=()=>begin(set.filter((x,k)=>k<resN&&!isOk(x,ans[k])),'retry');
+$('retryW').onclick=()=>newTest(()=>begin(set.filter((x,k)=>k<resN&&!isOk(x,ans[k])),'retry'));
 
 /* ---------- Button effects: ripple from the touched point ---------- */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.chip,.ib,.o,.dot,.dl');
@@ -703,7 +742,7 @@ function renderProfile(){const p=me();if(!p)return;
 $('plist').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.dataset.id;
  if(b.dataset.act==='sw'){DB.active=id;saveDB();renderProfile()}
  else{const q=DB.profiles.find(x=>x.id===id);ask(t('delQ',q.name),{yes:'yDel',danger:true},()=>{
-  DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.active===id)DB.active=DB.profiles.length?DB.profiles[0].id:null;saveDB();
+  livePut(id);DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.active===id)DB.active=DB.profiles.length?DB.profiles[0].id:null;saveDB();
   if(!DB.profiles.length){openSetup(null)}else renderProfile()})}};
 $('hClear').onclick=()=>{ask(t('clearQ'),{yes:'yClear',danger:true},()=>{const pr=me();pr.history=[];delete pr.qs;delete pr.tc;saveDB();renderProfile()})};
 
