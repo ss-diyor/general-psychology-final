@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yakuniy nazorat</title>
+<meta name="description" content="202 ta savol. To‘liq yoki tasodifiy test ishlang, natijangizni darrov ko‘ring.">
+<!-- Link preview (Telegram, Facebook, X). The addresses must be absolute -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ss-diyor.github.io/general-psychology-final/">
+<meta property="og:site_name" content="Yakuniy nazorat testlari">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="Umumiy psixologiya: yakuniy nazorat testi">
+<meta property="og:description" content="202 ta savol. To‘liq yoki tasodifiy test ishlang, natijangizni darrov ko‘ring.">
+<meta property="og:image" content="https://ss-diyor.github.io/general-psychology-final/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Umumiy psixologiya: yakuniy nazorat testi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('ps-theme')}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<style>
+:root{--ap:#a16207;--aps:#fef3c7;--fs:1;--bg:#f4f6fb;--card:#fff;--tx:#1c2333;--mu:#6a7388;--ln:#dfe3ee;--ac:#4361ee;--acs:#e8ecff;--ok:#16a34a;--oks:#dcf5e5;--no:#dc2626;--nos:#fde4e4;--mark:#ffe58a}
+:root[data-theme="dark"]{--ap:#facc15;--aps:#3a3110;--bg:#12151d;--card:#1c212d;--tx:#e8ebf3;--mu:#97a0b5;--ln:#2c3343;--ac:#7f97ff;--acs:#252d4d;--ok:#4ade80;--oks:#143023;--no:#f87171;--nos:#3a1c1f;--mark:#6b5a10}
+*{box-sizing:border-box}
+html{font-size:calc(16px*var(--fs))}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;font-size:1rem}
+.w{max-width:720px;margin:0 auto;padding:0 14px 60px}
+/* top bar: a white card across the whole window; .tb itself is the strip that hides the page scrolling under it */
+.tb{position:sticky;top:0;z-index:30;background:var(--bg);display:flex;justify-content:flex-end;gap:6px;padding:15px 14px 5px;margin-bottom:12px}
+.tb::before{content:"";position:absolute;z-index:-1;inset:10px 8px 0;background:var(--card);border:1px solid var(--ln);border-radius:16px}
+.tb .ib:not(.on){border-color:transparent;background:none}
+.ib{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:11px;padding:0}
+.ib:hover{border-color:var(--ac);color:var(--ac)}.ib.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.ib:disabled{opacity:.4;cursor:default}
+.ib svg,.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic{display:inline-flex;vertical-align:-4px;margin-right:4px}.ic svg{width:1.1em;height:1.1em}
+#pExit{display:none}.ib.on #pUser{display:none}.ib.on #pExit{display:block}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px}
+h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 10px}
+.mu{color:var(--mu);font-size:.9rem}
+.mode{border:2px solid var(--ln);border-radius:14px;padding:16px;margin-top:14px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600}
+:root[data-theme="dark"] .btn{color:#0f1220}
+.btn.sec{background:var(--acs);color:var(--ac)}
+:root[data-theme="dark"] .btn.sec{color:var(--ac)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.full{width:100%;margin-top:10px}
+input[type=number],input[type=search]{width:100px;font:inherit;padding:10px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx)}
+input[type=search]{width:100%;padding:12px 14px;outline:none}input[type=search]:focus{border-color:var(--ac)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{background:var(--acs);color:var(--ac);border:0;border-radius:8px;padding:5px 12px;font-weight:600}
+.err{color:var(--no);font-size:.9rem;min-height:1.3em;margin-top:6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.9rem;color:var(--mu)}
+.bar{height:8px;background:var(--ln);border-radius:8px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .25s}
+.q{font-size:1.15rem;font-weight:600;margin:4px 0 14px}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--tx);border:2px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.o:hover:not(:disabled){border-color:var(--ac)}.o b{min-width:1.3em;color:var(--ac)}
+.o.sel{border-color:var(--ac);background:var(--acs)}
+.o.ok{border-color:var(--ok);background:var(--oks)}.o.no{border-color:var(--no);background:var(--nos)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+.dot{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--mu);font-size:.75rem;padding:0}
+.dot.a{background:var(--acs);color:var(--ac);border-color:var(--ac)}
+.dot.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.dot.no{background:var(--no);color:#fff;border-color:var(--no)}
+.dot.c{outline:2px solid var(--ac);outline-offset:1px}
+.score{text-align:center}.big{font-size:3rem;font-weight:800;line-height:1.1}
+.stats{display:flex;justify-content:center;gap:22px;margin:10px 0 14px;flex-wrap:wrap}
+.stats div{font-weight:600}.g{color:var(--ok)}.r{color:var(--no)}
+.tabs{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+/* result cards (own class names: a bare "w" class would clash with the .w page container) */
+.rc{display:flex;flex-direction:column;background:var(--card);border-radius:16px;padding:16px 18px 18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,30,60,.05),0 6px 20px rgba(20,30,60,.06)}
+:root[data-theme="dark"] .rc{box-shadow:none}
+.rc-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rc-h .bn,.rc-h .tag{margin:0;vertical-align:0}
+.rc-n{font-size:.85rem;font-weight:700;color:var(--mu)}
+.rc-s{display:inline-flex;align-items:center;gap:5px;margin-left:auto;border-radius:999px;padding:3px 11px 3px 8px;font-size:.78rem;font-weight:700;background:var(--bg);color:var(--mu)}
+.rc-s span{display:inline-block}.rc-s span::first-letter{text-transform:uppercase}
+.rc-s svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rc-s.ok{background:var(--oks);color:var(--ok)}.rc-s.no{background:var(--nos);color:var(--no)}
+.rc-q{margin:12px 0 14px;font-size:1.02rem;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.rc-a{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.rc-r{border-radius:11px;padding:8px 13px 9px;background:var(--bg);overflow-wrap:anywhere}
+.rc-r small{display:block;font-size:.75rem;color:var(--mu)}.rc-r b{font-weight:600}
+.rc-r.ok{background:var(--oks)}.rc-r.ok b{color:var(--ok)}.rc-r.no{background:var(--nos)}.rc-r.no b{color:var(--no)}
+.rc-s.ap,.rc-r.ap{background:var(--aps)}.rc-s.ap,.rc-r.ap b{color:var(--ap)}
+#result .tabs .chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 15px;background:var(--card);color:var(--mu);font-size:.92rem}
+#result .tabs .chip i{font-style:normal;font-size:.78rem;opacity:.75}
+#result .tabs .chip.on{background:var(--ac);color:#fff}:root[data-theme="dark"] #result .tabs .chip.on{color:#0f1220}
+.so{padding:7px 12px;border:1px solid var(--ln);border-radius:8px;margin-top:6px;font-size:.95rem}
+.so b{display:inline-block;min-width:1.5em}
+.so.ok{background:var(--oks);border-color:var(--ok);color:var(--ok);font-weight:600}
+.so.hit{outline:2px solid var(--ac)}
+.bn{display:inline-block;font-size:.8rem;font-weight:700;background:var(--acs);color:var(--ac);border-radius:7px;padding:1px 8px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.tag{font-size:.75rem;background:var(--acs);color:var(--ac);border-radius:6px;padding:1px 7px;margin-right:4px;white-space:nowrap}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+label.t{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:.92rem}
+.empty{text-align:center;color:var(--mu);padding:30px 0}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);outline:none;margin-top:6px}
+input[type=text]:focus{border-color:var(--ac)}
+.fl{display:block;margin-top:16px;font-weight:600;font-size:.95rem}
+.who{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:.9rem;margin-bottom:12px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;flex:none}
+.ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ph>div:nth-child(2){flex:1;min-width:140px}
+.ph h1{margin:0}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.kp div{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}
+.kp b{display:block;font-size:1.3rem}.kp span{font-size:.8rem;color:var(--mu)}
+.sc{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:.8rem;background:var(--bg)}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:.85rem}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.no{background:var(--nos);color:var(--no)}.pill.mid{background:var(--acs);color:var(--ac)}
+.prow{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.prow>div:first-child{flex:1;min-width:0}.prow b{display:block;overflow:hidden;text-overflow:ellipsis}
+.sm{padding:7px 12px;font-size:.9rem}
+h2.sec{margin:22px 0 10px}
+[hidden]{display:none!important}
+/* ---------- Desktop layout ---------- */
+@media (min-width:1000px){
+ .w{max-width:1180px;padding:0 28px 60px}
+ #start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:28px}
+ #start>*{grid-column:1/-1}
+ #start>.mode{grid-column:auto;display:flex;flex-direction:column}
+ #start>.mode .btn.full{margin-top:auto}#start>.mode>.mu{margin-bottom:12px}
+ #start h1{font-size:1.7rem}
+ #quiz:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 22px;align-items:start}
+ #quiz>.top,#quiz>.bar{grid-column:1/-1}
+ #quiz>.card{padding:28px 30px}
+ .q{font-size:1.3rem}
+ .qside{position:sticky;top:86px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px}
+ .qside .dots{margin-top:0;max-height:calc(100vh - 294px);overflow-y:auto;padding:3px}
+ #result .score{max-width:760px;margin:0 auto}
+ #result .tabs{justify-content:center}
+ #review,#slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ #review{gap:16px;align-items:stretch}
+ #review .rc,#slist .card{margin-bottom:0!important}
+ #review>.empty,#slist>.empty{grid-column:1/-1}
+ #search>input,#sinfo{max-width:760px;margin-left:auto;margin-right:auto;display:block}
+ #setup,#aedit{max-width:760px;margin:0 auto}
+ #profile,#admin{max-width:960px;margin:0 auto}
+ .dl{max-width:none}
+}
+
+input[type=password],textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);outline:none;margin-top:6px}
+textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:focus{border-color:var(--ac)}
+.num{display:inline-block;background:var(--ac);color:#fff;border-radius:7px;padding:0 8px;font-size:.85rem;font-weight:600;flex:none}
+:root[data-theme="dark"] .num{color:#0f1220}
+.abar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.note{margin-top:10px;font-size:.85rem;color:var(--mu);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 12px}
+.msg{min-height:1.3em;margin-top:8px;font-size:.9rem;color:var(--ok)}
+.arow{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.arow:hover{border-color:var(--ac)}.arow .at{flex:1;min-width:0}
+.aq{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:.95rem}
+.ck{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.92rem}
+.eo{border:1px solid var(--ln);border-radius:12px;padding:4px 12px 12px;margin-top:12px}
+.ib.fl{width:36px;height:36px;flex:none}
+.tag.mod{background:var(--nos);color:var(--no)}.tag.nw{background:var(--oks);color:var(--ok)}
+
+.ib.lg{width:auto;padding:0 12px;gap:6px;font-weight:700;font-size:.8rem}.ib.lg svg{width:18px;height:18px}
+/* Back to the shared home page: arrow, emblem, label (label hidden on phones) */
+.home{flex:none;margin-right:auto;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 10px 0 6px;color:var(--tx);font-weight:600;font-size:.95rem;white-space:nowrap;text-decoration:none;border-radius:11px;-webkit-tap-highlight-color:transparent;transition:color .2s,opacity .2s}
+.home svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--mu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease,stroke .2s}
+.home img{display:block;width:34px;height:34px;flex:none}
+@media(hover:hover){.home:hover{color:var(--ac)}.tb .ib:hover:not(:disabled):not(.on){background:var(--acs);box-shadow:none}.home:hover svg{stroke:var(--ac);transform:translateX(-2px)}}
+.home:active{opacity:.65}
+.home:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.home,.home svg{transition:none;transform:none!important}}
+@media(max-width:620px){.home{gap:3px;padding:0 2px 0 0}.home span{display:none}}
+@media(max-width:340px){.home svg{display:none}}
+@media(min-width:1000px){.tb{padding:22px 28px 6px;margin-bottom:16px}.tb::before{inset:16px 16px 0}}
+@media(max-width:400px){.tb{gap:5px}#bLang{width:42px;padding:0}#bLang svg{display:none}}
+.upd{display:flex;gap:12px;align-items:flex-start;background:var(--acs);border:0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.upd-ic{flex:none;display:inline-flex;align-self:center;color:var(--ac)}.upd-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.upd-body{flex:1;min-width:0;font-size:.92rem}
+.upd-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.upd-top b{color:var(--ac)}.upd-top span{color:var(--mu);font-size:.8rem}
+.upd-text{margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
+.ex{margin-top:12px;padding:10px 14px;background:var(--acs);border-radius:12px;font-size:.95rem}.ex b{color:var(--ac)}
+.rc .ex{margin-top:8px;border-radius:11px}.so+.ex{margin-top:10px}
+/* approximate answers: yellow instead of green */
+.o.ap{border-color:var(--ap);background:var(--aps)}.dot.ap{background:var(--ap);color:#fff;border-color:var(--ap)}:root[data-theme="dark"] .dot.ap{color:#0f1220}
+.y{color:var(--ap)}.so.ap{background:var(--aps);border-color:var(--ap);color:var(--ap);font-weight:600}
+.tag.apt{background:var(--aps);color:var(--ap);font-weight:700;vertical-align:2px}
+.sw{display:inline-block;width:.8em;height:.8em;border-radius:3px;background:var(--ap);vertical-align:-1px;margin-right:6px}
+.dl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 18px;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--ac);font-weight:600;text-decoration:none;text-align:center}
+.dl:hover{border-color:var(--ac)}.dl svg{width:24px;height:22px;flex:none}
+/* ---------- Smooth buttons: lift on hover, springy press, ripple (see "Button effects" in the script) ---------- */
+:root{--g1:#5b78ff;--g2:#3a53d8;--gs:rgba(67,97,238,.28);--gh:rgba(67,97,238,.4);--spring:cubic-bezier(.3,1.6,.5,1)}
+:root[data-theme="dark"]{--g1:#96aaff;--g2:#6f88f5;--gs:rgba(0,0,0,.3);--gh:rgba(127,151,255,.28)}
+.btn,.chip,.ib,.o,.dot,.dl{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .35s var(--spring),box-shadow .25s,background-color .25s,border-color .25s,color .25s}
+.btn{border-radius:13px;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 3px 12px var(--gs)}
+.btn.sec{background:var(--acs);box-shadow:none}
+a.btn{text-decoration:none}
+.btn:disabled{box-shadow:none}
+@media (hover:hover){
+ .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px var(--gh)}
+ .btn.sec:hover:not(:disabled){box-shadow:0 5px 14px var(--gs)}
+ .chip:hover,.ib:hover:not(:disabled),.dot:hover{transform:translateY(-2px)}
+ .dl:hover{transform:translateY(-2px);box-shadow:0 5px 14px var(--gs)}
+ .o:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 16px rgba(20,30,60,.1)}
+}
+.btn:active:not(:disabled),.chip:active:not(:disabled),.ib:active:not(:disabled),.o:active:not(:disabled),.dot:active:not(:disabled){transform:scale(.95);transition-duration:.1s}
+.btn.full:active:not(:disabled),.dl:active,.o:active:not(:disabled){transform:scale(.98)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);pointer-events:none;animation:rip .6s ease-out forwards}
+.o.pop{animation:pop .4s var(--spring)}.o.shake{animation:shake .35s ease-out}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes pop{0%{transform:scale(.97)}100%{transform:none}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.ib,.o,.dot,.dl,.bar i{transition:none!important}.btn,.chip,.ib,.o,.dot,.dl{transform:none!important;animation:none!important}.rip{display:none}}
+/* ---------- In-page dialog (replaces the browser's confirm / alert) ---------- */
+#dlg{width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:0;border-radius:22px;background:var(--card);color:var(--tx);box-shadow:0 24px 70px rgba(10,15,35,.35);overflow:auto}
+#dlg::backdrop{background:rgba(15,20,40,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#dlg[open]{animation:dlgIn .32s cubic-bezier(.3,1.35,.5,1)}#dlg[open]::backdrop{animation:dlgBg .2s ease-out}
+@keyframes dlgIn{from{opacity:0;transform:translateY(14px) scale(.95)}}@keyframes dlgBg{from{opacity:0}}
+.dlg-b{padding:26px 22px 22px;text-align:center}
+.dlg-i{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--acs);color:var(--ac)}
+.dlg-i svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#dlg h2{font-size:1.15rem;margin:0;line-height:1.4;overflow-wrap:anywhere}#dlg p{margin:8px 0 0;color:var(--mu);font-size:.95rem;overflow-wrap:anywhere}
+.dlg-a{display:flex;gap:10px;margin-top:22px}.dlg-a .btn{flex:1;min-width:0;padding:12px 10px}
+/* quitting loses the test: red outline, so it is not mistaken for Finish */
+#quiz #quit{background:var(--card);color:var(--no);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--no) 45%,transparent)}
+@media(hover:hover){#quiz #quit:hover{background:color-mix(in srgb,var(--no) 7%,var(--card));box-shadow:inset 0 0 0 1.5px var(--no)}}
+#dlg.danger .dlg-i{background:var(--nos);color:var(--no)}#dlg.danger #dlgYes{background:var(--no);box-shadow:none}
+@media (prefers-reduced-motion:reduce){#dlg[open],#dlg[open]::backdrop{animation:none}}
+/* ---------- Theme switch: icons turn into each other, the new theme opens as a circle from the button ---------- */
+#bTheme{display:inline-grid;place-items:center}#bTheme svg{grid-area:1/1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s}
+:root:not([data-theme="dark"]) #sun,:root[data-theme="dark"] #moon{opacity:0;transform:rotate(-60deg) scale(.5)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition{pointer-events:none}
+.flip :not(#bTheme svg){transition:none!important}
+@media (prefers-reduced-motion:reduce){#bTheme svg{transition:none}}
+</style></head><body>
+<div class="tb">
+<a class="home" id="bHome" href="https://ss-diyor.github.io/finals/" data-al="allSubj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><img src="favicon.png" alt="" width="36" height="36"><span data-i="allSubj"></span></a>
+<button class="ib lg" id="bLang" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="lgTxt"></span></button>
+<button class="ib" id="bProfile" data-al="aProfile"><svg id="pUser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><svg id="pExit" viewBox="0 0 24 24"><path d="M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"></path><path d="m8 17-5-5 5-5"></path><path d="M3 12h12"></path></svg></button>
+<button class="ib" id="bSearch" data-al="aSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<button class="ib" id="fMinus" data-al="aFMinus"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M5 14h6"></path><path d="M16 12h6"></path></svg></button>
+<button class="ib" id="fPlus" data-al="aFPlus"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M5 14h6"></path><path d="M19 9v6M16 12h6"></path></svg></button>
+<button class="ib" id="bTheme" data-al="aTheme">
+<svg id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+<svg id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</button>
+</div>
+<div class="w">
+
+<section id="start" class="card">
+<div class="upd" id="siteNote" role="status" hidden="">
+<span class="upd-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span>
+<div class="upd-body"><div class="upd-top"><b id="noteTitle"></b><span id="noteDate"></span></div><div class="upd-text" id="noteText"></div></div>
+</div>
+<div class="who" id="who"></div>
+<h1 data-i="title" id="title1" style="user-select:none"></h1>
+<div class="mu" id="sub"></div>
+<div class="mu" id="apNote" style="margin-top:4px"></div>
+<div class="mode"><h2 data-i="modeA"></h2><div class="mu" data-i="modeAd"></div>
+<button class="btn full" id="goFull" data-i="goFull"></button></div>
+<div class="mode"><h2 data-i="modeB"></h2><div class="mu" data-i="modeBd"></div>
+<div class="row" style="margin-top:10px"><input type="number" id="cnt" min="1" value="30" inputmode="numeric"><span class="mu" id="rng"></span></div>
+<div class="chips" id="chips"></div><div class="err" id="err"></div>
+<button class="btn full" id="goRand" data-i="goRand"></button></div>
+<div class="mode" id="modeQ"><h2 data-i="modeC"></h2><div class="mu" id="modeCd"></div>
+<button class="btn full" id="goQ"></button></div>
+<label class="t"><input type="checkbox" id="instant" checked=""> <span data-i="instant"></span></label>
+</section>
+<!-- ===== PDF LINK: Google Drive havolasini quyidagi href="" ichiga yozing (bo‘sh bo‘lsa tugma ko‘rinmaydi) ===== -->
+<a class="dl" id="pdfLink" href="" target="_blank" rel="noopener">
+<svg viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+<span data-i="pdfDl"></span></a>
+
+<section id="quiz" hidden="">
+<div class="top"><span id="mode"></span><span id="pos"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="card"><div class="q" id="qt"></div><div id="opts"></div>
+<div class="nav"><button class="btn sec" id="prev" data-i="back"></button><button class="btn" id="next"></button></div></div>
+<aside class="qside">
+<div class="dots" id="dots"></div>
+<button class="btn sec full" id="finishHere" data-i="finishHere"></button>
+<button class="btn sec full" id="quit" data-i="quit"></button>
+</aside>
+</section>
+
+<section id="result" hidden="">
+<div class="card score"><div class="mu" data-i="yourResult"></div><div class="big" id="pct"></div><div id="msg" class="mu"></div><div id="saved" class="mu" style="margin-top:6px"></div><div id="partial" class="mu" style="margin-top:6px"></div>
+<div class="stats">
+<div class="g"><span class="ic"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"></path></svg></span><span id="nc"></span> <span data-i="correct"></span></div>
+<div class="r"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span id="nw"></span> <span data-i="wrong"></span></div>
+<div class="mu"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></span><span id="ns"></span> <span data-i="skipped"></span></div></div>
+<div class="row" style="justify-content:center"><button class="btn" id="again" data-i="newTest"></button><button class="btn sec" id="retryW" data-i="retry"></button></div></div>
+<div class="tabs"><button class="chip" data-f="all" data-i="fAll"></button><button class="chip" data-f="w" data-i="fWrong"></button><button class="chip" data-f="c" data-i="fCorrect"></button></div>
+<div id="review"></div>
+</section>
+
+<section id="search" hidden="">
+<input type="search" id="sq" data-ph="sPh" autocomplete="off">
+<div class="mu" id="sinfo" style="margin:8px 0 12px;min-height:1.3em"></div>
+<div id="slist"></div>
+</section>
+
+<section id="setup" class="card" hidden="">
+<h1 id="setupTitle"></h1>
+<div class="mu" id="setupSub"></div>
+<label class="fl"><span data-i="fName"></span><input type="text" id="pName" maxlength="60" autocomplete="name" placeholder="Aliyev Vali"></label>
+<label class="fl"><span data-i="fGroup"></span><input type="text" id="pGroup" maxlength="20" autocomplete="off" placeholder="XTA-26/5"></label>
+<div class="err" id="pErr"></div>
+<div class="row"><button class="btn" id="pSave" data-i="save"></button><button class="btn sec" id="pCancel" data-i="cancel" hidden=""></button></div>
+</section>
+
+<section id="profile" hidden="">
+<div class="card">
+<div class="ph"><div class="av" id="pAv"></div><div><h1 id="pTitle"></h1><div class="mu" id="pGrp"></div></div>
+<button class="btn sec sm" id="pEdit" data-i="editProfile"></button></div>
+<div class="kp"><div><b id="kA"></b><span data-i="attempts"></span></div><div><b id="kAvg"></b><span data-i="average"></span></div><div><b id="kBest"></b><span data-i="best"></span></div></div>
+</div>
+<h2 class="sec" data-i="history"></h2>
+<div id="hist"></div>
+<button class="btn sec sm" id="hClear" style="margin-top:10px" data-i="clearH" hidden=""></button>
+<h2 class="sec" data-i="profiles"></h2>
+<div id="plist"></div>
+<button class="btn sec full" id="pNew" data-i="addProfile"></button>
+</section>
+
+<section id="admin" hidden="">
+<div id="aGate" class="card" hidden="">
+<h2 data-i="admTitle"></h2>
+<label class="fl"><span data-i="pinLbl"></span><input type="password" id="gIn" autocomplete="off"></label>
+<div class="err" id="gErr"></div>
+<div class="row"><button class="btn" id="gGo" data-i="pinEnter"></button><button class="btn sec" id="gExit" data-i="admBack"></button></div>
+</div>
+<div id="aPanel">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h1 style="font-size:1.3rem;margin:0" data-i="admTitle"></h1><button class="btn sec sm" id="aExit" data-i="admBack"></button></div>
+<div class="mu" id="aSum" style="margin-top:6px"></div>
+<div class="note" data-i="admNote"></div>
+<div class="abar">
+<button class="btn sm" id="aAdd" data-i="addQ"></button>
+<button class="btn sm" id="aSite" data-i="dlSite"></button>
+<button class="btn sec sm" id="aExp" data-i="expJson"></button>
+<button class="btn sec sm" id="aImp" data-i="impJson"></button>
+<button class="btn sec sm" id="aRst" data-i="resetAll"></button>
+</div>
+<input type="file" id="aFile" accept=".json,application/json" hidden="">
+<div class="msg" id="aMsg"></div>
+<div class="row" style="margin-top:6px"><input type="password" id="pinIn" data-ph="pinPh" autocomplete="off" style="max-width:240px;margin-top:0"><button class="btn sec sm" id="pinSet" data-i="pinSet"></button><button class="btn sec sm" id="pinOff" data-i="pinOff" hidden=""></button></div>
+</div>
+<div style="margin-top:14px"><input type="search" id="aSq" data-ph="aSqPh" autocomplete="off">
+<div class="chips"><button class="chip" data-af="all" data-i="fAll"></button><button class="chip" data-af="mod" data-i="fMod"></button><button class="chip" data-af="flag" data-i="fFlag"></button></div></div>
+<div id="aList" style="margin-top:10px"></div>
+</div>
+</section>
+
+<section id="aedit" class="card" hidden="">
+<h1 id="eTitle" style="font-size:1.3rem"></h1>
+<label class="fl"><span data-i="lblQ"></span><textarea id="eQ" rows="3"></textarea></label>
+<div class="eo"><label class="fl"><span id="eL0"></span><input type="text" id="eO0" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC0"> <span data-i="lblCorr"></span></label></div>
+<div class="eo"><label class="fl"><span id="eL1"></span><input type="text" id="eO1" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC1"> <span data-i="lblCorr"></span></label></div>
+<div class="eo"><label class="fl"><span id="eL2"></span><input type="text" id="eO2" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC2"> <span data-i="lblCorr"></span></label></div>
+<div class="eo"><label class="fl"><span id="eL3"></span><input type="text" id="eO3" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC3"> <span data-i="lblCorr"></span></label></div>
+<div class="eo"><label class="fl"><span id="eL4"></span><input type="text" id="eO4" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC4"> <span data-i="lblCorr"></span></label></div>
+<div class="eo"><label class="fl"><span id="eL5"></span><input type="text" id="eO5" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC5"> <span data-i="lblCorr"></span></label></div>
+<label class="ck" style="margin-top:14px"><input type="checkbox" id="eA"> <span data-i="lblAp"></span></label>
+<label class="ck"><input type="checkbox" id="eU"> <span data-i="lblU"></span></label>
+<label class="fl"><span data-i="lblExp"></span><textarea id="eE" rows="2"></textarea></label>
+<div class="err" id="eErr"></div>
+<div class="abar">
+<button class="btn" id="eSave" data-i="eSave"></button>
+<button class="btn" id="eSaveNext" data-i="eSaveNext"></button>
+<button class="btn sec" id="eBack" data-i="eBack"></button>
+</div>
+<div class="abar">
+<button class="btn sec sm" id="eFlag"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></span><span data-i="eFlagT"></span></button>
+<button class="btn sec sm" id="eReset" data-i="eReset" hidden=""></button>
+<button class="btn sec sm" id="eDel" data-i="eDel" style="color:var(--no)"></button>
+</div>
+</section>
+</div>
+
+<!-- ===== UPDATE NOTE: yangilanish izohini shu yerda tahrirlang ===== -->
+<script id="noteData" type="application/json">
+{
+  "show": false,
+  "date": "",
+  "uz": "",
+  "en": ""
+}
+</script>
+<dialog id="dlg" aria-labelledby="dlgT" aria-describedby="dlgP"><div class="dlg-b"><div class="dlg-i" id="dlgI" aria-hidden="true"></div><h2 id="dlgT"></h2><p id="dlgP"></p>
+<div class="dlg-a"><button type="button" class="btn sec" id="dlgNo"></button><button type="button" class="btn" id="dlgYes"></button></div></div></dialog>
+<!-- ===== STATISTIKA: manzillarni shu yerga yozing (bo'sh bo'lsa, hech narsa yuborilmaydi) =====
+     sheet - Google Apps Script manzili (https://script.google.com/macros/s/.../exec)
+     goatcounter - GoatCounter'dagi sayt kodi (KOD.goatcounter.com dagi KOD) -->
+<script id="statData" type="application/json">
+{
+  "sheet": "",
+  "goatcounter": "cspu-finals"
+}
+</script>
+<script id="bankData" type="application/json">[{"n":1,"q":"Hozirgi zamon psixologiyasining asosiy tamoyillari qaysi qatorda to‘g‘ri ko‘rsatilgan?","o":["determinizm","ong va faoliyatda rivojlanish","psixikaning faoliyatda rivojlanishi","Barcha javoblar to‘g‘ri"],"c":[3]},{"n":2,"q":"___ ong va faoliyat bir-biriga qarama-qarshi ham aynan bir narsa emas ular bir butunlikni tashkil etadi.","o":["determinizm","ong va faoliyat birligi","ongni faoliyatda rivojlanishi","psixika"],"c":[1]},{"n":3,"q":"Freydizm yo‘nalishiga kim asos solgan?","o":["Z.Freyd","K.N Kornilov","E.Tomdayk","Dj.Uotson"],"c":[0]},{"n":4,"q":"___ Inson mehnat faoliyatining psixologik xususiyatlarini, mehnatni ilmiy asosda tashkil qilinishining psixologik tamoyillarini o‘rganadi.","o":["mehnat psixologiyasi","muhandislik","aviatsiya","kosmik psixologiya"],"c":[0]},{"n":5,"q":"Shaxs va jamiyat munosabatlarini o‘rganuvchi psixologiya sohalari qaysi qatorda to‘g‘ri ko‘rsatilgan?","o":["sud psixologiya, ijtimoiy psixologiya, shaxs psixologiyasi, din psixologiyasi","harbiy psixologiya, ijtimoiy psixologiya, shaxs psixologiyasi, din psixologiyasi","ijtimoiy psixologiya, shaxs psixologiyasi, din psixologiyasi, instinktiv psixologiya","aviatsiya psixologiya, ijtimoiy psixologiya, din psixologiyasi"],"c":[2]},{"n":6,"q":"“Metod” so‘zining ma’nosi qaysi qatorda to‘g‘ri ko‘rsatilgan?","o":["to‘g‘ri javob yo‘q","qo‘llanilish uslubi","Maqsadga erishish usuli yoki yo‘li."],"c":[2]},{"n":7,"q":"Uyushgan va uyushmagan ijtimoiy guruhlardagi shaxslararo o‘zaro ta’sir jarayonida paydo bo‘ladigan psixologik hodisalarni o‘rganadigan psixologiya sohasi bu ___","o":["din psixologiyasi;","shaxs psixologiyasi;","instinktiv psixologiyasi;","ijtimoiy psixologiya;"],"c":[3]},{"n":8,"q":"Tabiiy tajriba metodini fanga kiritgan olim qaysi qatorda to‘g‘ri ko‘rsatilgan?","o":["I.P.Pavlov","Dj.Moreno","A.F.Lazurskiy","I.M.Sechenov"],"c":[2]},{"n":9,"q":"Bolalarning ruhiy jihatdan rivojlanishi qonuniyatlarini psixologiya fanining qaysi tarmog‘i o ’rganadi?","o":["pedagogik psixologiya","mehnat psixologiyasi","ijtimoiy psixologiya","yosh psixologiyasi"],"c":[3]},{"n":10,"q":"Dastlabki psixologik tadqiqotlar laboratoriyasi qachon kim tomonidan ochildi?","o":["1879 yil V.Vundt","1875 yil Z.Freyd","1889 yil V.Vundt","1880 yil V.M.Bexterev"],"c":[0]},{"n":11,"q":"Qaysi qatorda diqqat tushunchasiga to‘g‘ri ta’rif berilgan?","o":["ongimizning muayyan obyektga yo‘naltirilishi va unda to‘planishidan iborat psixik holat","insonning amaliy faoliyatiga kiritilgan bo‘lib, ularing muvaffaqiyatini ta’minlaydi","ma’lum obyektga uzoq vaqt davomida muttasil qaratilishi","bir vaqtda bir necha obyektga yoki faoliyatga taqsimlanishi"],"c":[0]},{"n":12,"q":"I.P.Pavlovning ta’kidlashicha diqqatning nerv fiziologik asosini nima tashkil qiladi?","o":["shartli reflekslar","shartsiz reflekslar","bu nima oriyentirlash refleksi","nerv jarayonlarining induksiyasi"],"c":[2]},{"n":13,"q":"To‘satdan ta’sir qilgan biror sabab tufayli bizning xohishimizdan tashqari hosil bo‘ladigan diqqatga ___ aytiladi.","o":["ixtiyoriy","ixtiyorsiz","ixtiyordan so‘nggi diqqat","bo‘linuvchanlik"],"c":[1]},{"n":14,"q":"___ deb oldindan belgilangan qatiy bir maqsad asosida va ongli ravishda diqqatimizni ma’lum narsa hamda hodisalarga qaratilishiga aytiladi.","o":["ixtiyoriy","ixtiyorsiz","ixtiyoriydan keyingi diqqat","bo‘linuvchanlik"],"c":[0]},{"n":15,"q":"___ deb odam o‘z diqqatini biror narsa yoki hodisaga uzoq muddat davomida muttasil qaratib tura olishiga aytiladi.","o":["diqqatning ko‘lami","diqqatning bo‘linuvchanligi","diqqatning konsentrasiyasi","diqqatning kuchi va barqarorligi"],"c":[3]},{"n":16,"q":"___ ayni bir vaqtda odamning idrokiga sig'ishi mumkin bo‘lgan narsalar miqdori bilan belgilanadi.","o":["diqqatning taqsimlanganligi","diqqatning bo‘linuvchanligi","diqqatning konsentrasiyasi","diqqatning ko‘lami"],"c":[3]},{"n":17,"q":"Diqqatning ko‘lami qaysi asbob yordamida o‘lchanadi?","o":["varometr","manometr","sekundametr","taxisteskop"],"c":[3]},{"n":18,"q":"___ biz ayni bir vaqtda diqqatmizning ikki uch narsaga qaratilishiga aytiladi.","o":["diqqatning ko‘lami","diqqatning konsentrasiyasi","diqqatning bo‘linuvchanligi","diqqatning kuchi va barqarorligi"],"c":[2]},{"n":19,"q":"Agar diqqatimiz fagat bitta narsaga qaratilgan bo‘lsa buni ___","o":["diqqatning bo‘linuvchanligi","diqqatning taqsimlanganligi","diqqatning kuchi va barqarorligi","diqqatning konsentrasiyasi"],"c":[3]},{"n":20,"q":"Faoliyat jarayonida diqqatning ongli ravishda bir obektdan ikkinchi obyektga ko‘chirilishiga ___ aytiladi.","o":["diqqatning ko‘lami","diqqatning ko‘chishi","diqqatning kuchi va barqarorligi","diqqatning taqsimlanganligi"],"c":[1]},{"n":21,"q":"”Xarakter” so‘zi ……… so‘zdan olingan bo‘lib “ ___ “ degan ma’noni anglatadi.","o":["grekcha, tamg‘a, belgi","yunoncha, og‘zak,asos","grekcha, belgi, asos","yunoncha, tamg‘a, og‘zak"],"c":[0]},{"n":22,"q":"Xarakter aksentuatsiyasini o‘rgangan olimlar?","o":["K.Leongard, A.Teplov","K.Leongard, A.Licheko","I.Pavlov, A.Teplov","A.Licheko, A.Teplov"],"c":[1]},{"n":23,"q":"K.Leongard xarakter aksentuatsiyasi muammosi o‘rganib, shaxsda namoyon bo‘lishiga qarab ularni nechta tipda tasniflagan?","o":["12 ta tip","10 ta tip","15 ta tip","13 ta tip"],"c":[0]},{"n":24,"q":"___ haddan tashqari aloqaga kirishuvchan, ko‘p gapiradi, imo-ishora, ommaviy majburiyatlarini unutib qo‘yganligi sababli ziddiyatlar kelib chiqadi.","o":["gipertim tip","distim tip","sikloid tip","qo‘zg'aluvchan tip"],"c":[0]},{"n":25,"q":"Kamgap, muloqoga kirishishga qiynaladi, pessimist, zidiyalardan o‘zini olib qochadi, uyda yolg'iz qolishni yoqtiradi. Bu ta’rif qaysi tipga oid.","o":["gipertim tip","qo‘zg'aluvchan tip","kuchaytiruvchi tip","distim tip"],"c":[3]},{"n":26,"q":"___ ziddiyatlarga kam go‘shiladi, ko‘pincha passiv holatda bo\"ladi, atrofdagilarga ko‘plab rasmiy talablar o‘yadi, tartibli, jiddiy ishonchli xodim..","o":["xavotirli tip","emotiv tip","namoyishkorona (demonstrativ) tip","pedant tip"],"c":[3]},{"n":27,"q":"Qaysi tip muloqotga kirishuvchan, do‘stlari ko‘p, ziddiyatlardan o‘zini olib qochadi, boshqalarini diqqat bilan eshitish mumkin, topshiriqlarni vaqtida bajaradi?","o":["xavotirli tip","emotiv tip","ekstrovertlashgan tip","introvertlashgan tip"],"c":[2]},{"n":28,"q":"___ muloqotga tez kirishadi, yetakchilikka intiladi hokimiyat va maqtovni yoqtiradi, boshqalarni o‘ziga jalb qila oladi, noyob tafakkurga, xulq- atvorga ega.","o":["xavotirli tip","emotiv tip","namoyishkorona (demonstrativ) tip","introvertlashgan tip"],"c":[2]},{"n":29,"q":"Berilgan ta’rif qaysi tipga tegishli? Muloqotga kirishishga qiynaladi, \"ichimdagini top\", falsafiy fikr yuritishni yoqtiradi, qatiyatli, etiqodi mustahkam, qaysar, tafakkuri qotib qolgan.","o":["xavotirli tip","namoyishkorona (demonstrativ) tip","ekstrovertlashgan tip","introvertlashgan tip"],"c":[3]},{"n":30,"q":"Tor doiradagi kishilar bilan muloqotga kirishishni yoqtiradilar, xafa bo‘lsa tashqaridan sezdirmaslikka harakat qiladi, mehribon, hamxo‘r, ma'suliyatni his qiladigan tip bu - ___","o":["emotiv tip","namoyishkorona (demonstrativ) tip","ekstrovertlashgan tip","xavotirli tip","introvertlashgan tip"],"c":[0]},{"n":31,"q":"I.P.Pavlov insonlarni qanday tiplarga ajratadi?","o":["Badiiy fikrlovchi va o‘rta tip","Mavhum mantiqiy","Jonli tasavvur yorqin idrokli","Badiiy fikrlovchi aralash"],"c":[0]},{"n":32,"q":"I.Pavlov insonlarni tiplarga ajratishda nimalarni asos qilib oladi?","o":["shartsiz reflekslar","birinchi va ikkinchi signallar tizimlarining nisbati","oliy nerv faoliyati tiplari","nerv jarayonlarining qonuniyatlari"],"c":[1]},{"n":33,"q":"I.P.Pavlov ikkinchi signallar sistemasini qanday nom bilan ataydi?","o":["Ikkinchi signallar tizimi","Signallarning signali","Badiiy signallar tizimi","Fikrlovchi signallar tizimi"],"c":[1]},{"n":34,"q":"Shaxsning psixik faoliyatida birinchi signallar tizimi ustunlik qilsa bu inson qanday tipga taalluqli bo‘ladi?","o":["Badiiy tipga","Fikrlovchi tipga","O‘rta tipga","Obrazli"],"c":[0]},{"n":35,"q":"Agarda ikkinchi signallar tizimi ustunlik qilsa bu inson qanday tipga taalluqli bo‘ladi deb o‘ylaysiz?","o":["Badiiy tipga","Fikrlovchi tipga","O‘rta tipga","Obrazli"],"c":[1]},{"n":36,"q":"Ijtimoiy-tarixiy tabiatga ega bo‘lib, ijtimoiy muhitdagi hayot va taraqqiyotni belgilovchi qobiliyat turi qanday nom bilan yuritiladi?","o":["Maxsus qobiliyatlar","Umumiy qobiliyatlar","Xususiy qobiliyatlar","Insonga xos, ijtimoiy-tarixiy shakllanadigan qobiliyatlar"],"c":[3]},{"n":37,"q":"Insonning turli faoliyatlari muvaffaqiyatini ta'minlovchi aqliy qobiliyatlar xotira va nutqning rivojlanganligi qo‘l harakatlarining aniqligi bilan bog‘liq qobiliyat turi qaysi qatorda ko‘rsatilgan?","o":["Umumiy qobiliyatlar","Xususiy qobiliyatlar","Maxsus qobiliyatlar.","Nazariy qobiliyatlar"],"c":[0]},{"n":38,"q":"\"Qobiliyatlar tug‘ma ravishda beriladigan bo‘ladi va odam foydalanadigan barcha bilimlar uning absolyut bilimlar ideal olamida bo‘lishligi haqidagi tasavvurlardan iboratdir\" degan edi. Mazkur fikr muallifi qaysi qatorda ko‘rsatilgan.","o":["Platon (Aflotun)","Gall","Dekart G","I.Pavlov"],"c":[0]},{"n":39,"q":"\"Talantning irsiyatga bog‘liqligi uning qonunlari va oqibatlari\" nomli kitobining muallifi qaysi qatorda ko‘rsatilgan?","o":["Platon","Dekart","Spermin","Frensis Galton"],"c":[3]},{"n":40,"q":"Qaysi qatorda talantning asosiy belgilari ko‘rsatilgan?","o":["muvaffaqiyatni ta'minlash","muayyan faoliyatda yuqori, ko‘pincha ijodiy natijaga erishishga imkon beradigan rivojlangan qobiliyatlar uyg‘unligi.","faoliyatni mustaqil bajarish originallik unsurining mavjudligi","qobiliyat va iste'dodlar yig‘indisidan iborat ekanligi"],"c":[1]},{"n":41,"q":"Sezgi bu...","o":["atrofdagi narsa va hodisalarning ayrim belgilarini sezgi a’zolari (ko‘z, quloq, burun, til, teri) orqali miyada aks ettirish jarayonidir.","o‘tmishdagi voqea-hodisalarga munosabat","Insonning atrof-muhitga bo‘lgan ichki munosabati va kechinmalari","esga tushirish, esda saqlash"],"c":[0]},{"n":42,"q":"Insonning barcha sezgilari qaysi sifatlarga qarab klassifikasiya qilinadi?","o":["ekstroseptiv, introseptiv, proprioseptiv","interaktiv, kommunikativ","ekstroseptiv, perseptiv","interoseptiv, perseptiv"],"c":[0]},{"n":43,"q":"Eshitish sezgilarining sifati qaysi qatorda ko‘rsatilgan?","o":["ovoz balandligi","ovozning kuchi","ovoz tebri","tovush toni, eshitiladigan kuchi va tembri."],"c":[3]},{"n":44,"q":"Interoseptiv sezgilar bu...","o":["idrok va sezgining birligi","organik sezgilar","kinetik sezgilar","vestibulyar apparat"],"c":[1]},{"n":45,"q":"Sezgilar xususiyati qaysi qatorda ko‘rsatilgan?","o":["adaptasiya, sensibilizasiya, sinesteziya.","strukturaviyligi","predmetligi","konstantligi"],"c":[0]},{"n":46,"q":"Sensibilizasiya bu...","o":["bir sezgiga ta'sir etuvchi qo‘zg‘atuvchilar yig‘indisi","mashq qilishi natijasida sezgi organlarini sezuvchanligi ortishi","ko‘z gavqarini moslashishi","predmetlarni u haqidagi ma'lumotlarni jamlangan holati"],"c":[1]},{"n":47,"q":"Adaptasiya turlari:","o":["negativizm, kommunikativ.","ijobiy va salbiy sensor adaptatsiya.","sub'ekt, ob'ektiv","taktik negativ"],"c":[1]},{"n":48,"q":"Qorni ochlikni, chanqashni sezish qaysi sezgi turiga oid?","o":["to‘yish","organik","eshitish","ta'm bilish"],"c":[1]},{"n":49,"q":"A.R.Luriya fikricha Sezgilar asl, tub ma'nodagi sezgilar emas, balki emotsiyalar bilan sezgilar o‘rtasidagi oraliq sezgilar sifatida namoyon bo‘ladi, mazkur ta'rifda qaysi sezgi turi ko‘zda tutilgan?","o":["Ekstroreseptiv.","Interoseptiv.","Proproreseptiv.","Ekstroreseptiv interoseptiv."],"c":[1]},{"n":50,"q":"Sezgilar klassifikasiyasi dastlabki kim tomonidan ishlab chiqilgan?","o":["A.R.Luriya","I.Pavlov.","A.Orbeli","Ch.Sherrington"],"c":[3]},{"n":51,"q":"Qaysi qatorda xayol turlari to‘g‘ri ko‘rsatilgan?","o":["tasavvur, ijodiy, passif, ixtiyoriy, ixtiyorsiz","mexanik, ixtiyoriy, ixtiyorsiz, tasavvur","tasavvur, ijodiy, frenologik, emosional","ixtiyoriy, ixtiyorsiz, ijodiy, emosional"],"c":[0]},{"n":52,"q":"O‘tmishda bo‘lib o‘tgan yoki hozirda bor bo‘lgan lekin bizning turmushimizda shu paytgacha uchramagan ya'ni biz idrok qilmagan narsa va hodisalar to‘g‘risida tasavvur va obrazlar yaratishga ___ aytiladi.","o":["qayta yaratuvchi (tiklovchi) xayol.","ixtiyorsiz xayol","ixtiyoriy xayol","ijodiy xayol"],"c":[0]},{"n":53,"q":"___ tajribamizda bo‘lmagan va voqelikning o‘zida ham uchramagan narsa va hodisalar haqida tasavvur hamda obrazlar yaratishdan iborat bo‘lgan xayol turiga aytiladi.","o":["fantastik xayol","ixtiyorsiz xayol","ixtiyoriy xayol","ijodiy xayol","tasavvur xayol"],"c":[0]},{"n":54,"q":"O‘quvchilarga o‘qib berilayotgan hikoyani eshitar ekanlar hikoyadagi afsonaviy qahramonlar ularning baland g‘oyalar ustiga qurilgan qasrlari ko‘z o‘ngilarida gavdalana boshlaydi.","o":["qayta yaratuvchi (tiklovchi) xayol.","ixtiyorsiz xayol","ixtiyoriy xayol","ijodiy xayol"],"c":[0]},{"n":55,"q":"Yozuvchi asari uchun tipik obraz yaratayotganda uning xayoli qanday nom bilan ataladi?","o":["ijodiy xayol","ixtiyorsiz xayol","ixtiyoriy xayol","tasavvur xayol"],"c":[0]},{"n":56,"q":"Ijodiy xayolning maxsus turi qanday nomlanadi?","o":["orzu","tush ko‘rish","fantaziya","tiklovchi"],"c":[0]},{"n":57,"q":"Odam o‘zini oldiga hech qanday maqsad qo‘ymasdan irodani ishga solmasdan qandaydir o‘z- o‘ziga obraz va tasavvurlarni yaratishga ___ aytiladi?","o":["ixtiyorsiz xayol","ixtiyoriy xayol","ijodiy xayol","tasavvur xayol"],"c":[0]},{"n":58,"q":"Odam juda tashna yoki juda och bo‘lgan paytda uning xayolida har turli taomlar daryo va buloq suvlari paydo bo‘la boshlaydi. Mazkur misol xayolning qaysi turiga taalluqli?","o":["ixtiyorsiz xayol","ixtiyoriy xayol","ijodiy xayol","tasavvur xayol"],"c":[0]},{"n":59,"q":"Tush ko‘rish xayolning qaysi turiga taalluqli?","o":["ixtiyorsiz xayol","ixtiyoriy xayol","ijodiy xayol","tasavvur xayol"],"c":[0]},{"n":60,"q":"___ oldindan belgilangan maqsad asosida iroda kuchini ishga solib, muayyan obraz va tasavurlarni yaratishga aytiladi?","o":["ixtiyoriy xayol","ijodiy xayol","tasavvur xayol","fantastik xayol"],"c":[0]},{"n":61,"q":"Ijodiy xayolning tilakdagi kelajakka qaratilgan shakli bu ___","o":["orzu","tush ko‘rish","fantaziya","tiklovchi"],"c":[0]},{"n":62,"q":"Tush ko‘rishning fiziologik asosi kim tomonidan o‘rganilgan?","o":["I.P.Pavlov","I.M.Sechenov","I.Kant","B.Teplov"],"c":[0]},{"n":63,"q":"Mazkur xayol turida voqelik aks ettiriladi, orzular amalga oshadi?","o":["realistik xayol","ixtiyorsiz xayol","ixtiyoriy xayol","ijodiy xayol"],"c":[0]},{"n":64,"q":"Amalga oshmaydigan xayol turi qanday nom bilan ataladi?","o":["fantastik xayol","ixtiyorsiz xayol","ixtiyoriy xayol","ijodiy xayol"],"c":[0]},{"n":65,"q":"Voqelikning kishilar faoliyati uchun bo‘ladigan doirasi xayol sifatlaridan qaysi biriga tegishli?","o":["xayolning kengligi","xayolning mazmundorligi","xayolning realligi","xayolning kuchi"],"c":[0]},{"n":66,"q":"Biror narsaga nisbatan xayolning boyligi xilma-xilligi bilan belgilanadigan xayol sifati?","o":["xayolning unumdorligi","xayolning kengligi","xayolning realligi","xayolning kuchi"],"c":[0]},{"n":67,"q":"Kishining ahvoliga asab tizimiga bog‘liq bo‘lib, ya'ni asab tizimining tipikligiga, charchab qolganligiga sog‘liqiga betobligiga bogliq bo‘ladigan xayol sifati?","o":["xayolning kuchi","xayolning kengligi","xayolning mazmundorligi","xayolning realligi"],"c":[0]},{"n":68,"q":"___ voqelikning to‘g‘ri aks ettiruvchi xayoliy obrazlarning yaratilishi?","o":["xayolning realligi","xayolning kengligi","xayolning mazmundorligi","xayolning kuchi"],"c":[0]},{"n":69,"q":"Xayolning kuchi nimalarga bog‘liq?","o":["ehtiyoj qiziqish istaklarning kuchiga bog‘liq bo‘ladi.","hissiyotga bog‘liq bo‘ladi hissiyot qanchalik kuchli bo‘lsa, xayol shunchalik erkin jonli bo‘ladi.","idrokka bog‘liq chunki diqqat bilan idrok qilsak xayol kuchayib ketadi agar diqqatimiz xayolga qaratilsa unda idrok susayadi","barcha javoblar to‘g‘ri"],"c":[3]},{"n":70,"q":"Quyidagi javoblardan qaysi birida xayol ta'rifi to‘g‘ri berilgan.","o":["barcha javoblar to‘g‘ri","xayol yoki fantaziya tafakkur kabi faqat insongagina xos bo‘lgan bilish jarayonidir","xayol mehnatning oraliq va oxirgi natijalarini ko‘rish imkonini beruvchi bilish jarayonidir","xayol avval idrok qilingan obrazlar asosida hali idrok qilinmagan narsalarning obrazlarini aks ettirishdir"],"c":[0]},{"n":71,"q":"Xayolning nerv fiziologik asosini nima tashkil qiladi?","o":["bosh miyaning po‘stida ilgarilari hosil qilingan vaqtli aloqalarning yana qayta tiklanib bir-biri bilan yangicha qo‘shilish jarayoni yotadi.","ikkinchi signallar tizimi","bilish jarayonlarining uzviy birligi","barcha javoblar to‘g‘ri"],"c":[0]},{"n":72,"q":"Xayolning xususiyatlari qaysi qatorda ko‘rsatilgan?","o":["barcha javoblar to‘g‘ri","xayol odamning ehtiyojlari qiziqishlari va o‘z oldiga qo‘ygan vazifalari bilan bog‘liq holda yuzaga keladi","xayol hamisha boy tajriba hamda bilimlarga asoslanadi.","xotira tasavvurlarini analiz va sintez qilishdan iborat."],"c":[0]},{"n":73,"q":"Turli qismlarni bitta qilib yangi obraz yaratish bilan bog‘liq xayol jarayoni?","o":["giperbolizasiya","agglyutinasiya","sxemalashtirish","tipiklashtirish"],"c":[1]},{"n":74,"q":"Obrazlarni kattalashtirish yoki kichiklashtirish shuningdek alohida qismlarini o‘zgartirish bilan bog‘liq xayol jarayoni?","o":["giperbolizasiya","agglyutinasiya","sxemalashtirish","tipiklashtirish"],"c":[0]},{"n":75,"q":"O‘xshatish orqali ayrim tasavvurlarni ular orasidagi farqlarni silliqlashdan iborat xayol jarayoni","o":["giperbolizasiya","agglyutinasiya","sxemalashtirish","tipiklastirish"],"c":[2]},{"n":76,"q":"Bir xil obrazlarni qaytarilishi bo‘lib, har bir davr uchun tipik bo‘lgan obrazlarni yaratishdan iborat xayol jarayoni ___","o":["giperbolizasiya","agglyutinasiya","sxemalashtirish","tipiklashtirish"],"c":[3]},{"n":77,"q":"Ayrim belgilarni ta'kidlash orqali obrazlar yaratishdan iborat xayol jarayoni ___","o":["aksentlashtirish","giperbolizasiya","agglyutinasiya","sxemalashtirish"],"c":[0]},{"n":78,"q":"Xayol tasavvurlarini xotira tasavvurlaridan farqi qaysi qatorda ko‘rsatilgan?","o":["xayol tasavvurlari ongda tez paydo bo‘ladi va barqaror ko‘rinishga ega.","xotira tasavvurlari doimo tanish narsadek his qilinadi, xayol tasavvurlari esa yangilikni his qilish tuyg‘ularini beradi","xayol tasavvurlari insonning qiziqish va ideallariga bog‘liq bo‘lganligi sababli yangilikni his qilish tuyg‘ulari oqibatida vujudga keladi.","barcha javoblar to‘g‘ri"],"c":[3]},{"n":79,"q":"Ikki yoki undan ortiq kishilar o‘rtasidagi axborot ayriboshlash o‘zaro ta'sir va bir-birini tushunishdan iborat jarayon bu ___","o":["afaziya","muloqot","refleksiya","kommunikasiya"],"c":[1]},{"n":80,"q":"Pedagog va o‘quvchilarning o‘zaro ta'sir etish usullari yig‘indisi ___","o":["hamkorlik","Muloqotning interaktiv tomoni.","faollikka kirishish","o‘zaro tushunish"],"c":[1]},{"n":81,"q":"Boshqa kishiga axborot beruvchi kishi bu...","o":["kommunikator","axborot uzatuvchi","respint","afferent"],"c":[0]},{"n":82,"q":"Berilgan axborotni qabul giluvchi inson ___","o":["kommunikator","afferent","axborot uzatuvchi","retsipiyent"],"c":[3]},{"n":83,"q":"So‘zlovchining nutqi qanday nutq bisoblanadi?","o":["passiv nutq","monologik nutq","tashqi nutq","faol nutq"],"c":[3]},{"n":84,"q":"Tinglovchining nutqi esa ___ hisoblanadi.","o":["monologik nutq","ichki nutq","tashqi nutq","passiv nutq"],"c":[3]},{"n":85,"q":"\"Muloqot- bu shunday ne'matki u orqali inson lazzatlanadi\" mazkur fikr muallifini aniqlang?","o":["Abu Nasr Farobiy","Vigotskiy","Antuan de Sent-Ekzyuperi","Publisiy","Rubinshteyn"],"c":[2]},{"n":86,"q":"Gullar tili dastlab qaysi davlatda keng tarqalgan?","o":["Germaniya","Angliya","Parij","Fransiyada"],"c":[3]},{"n":87,"q":"Kishilarning bir-birini idrok etish jarayoni bu - ___","o":["muloqotning perseptiv tomoni","identifikatsiya","refleksiya","tog‘ri javob berilmagan"],"c":[0]},{"n":88,"q":"Shaxs muammosiga doir yondashuv «Analitik psixologiya» deb nomlangan yondashuvni asoschi kim?","o":["Z.Freyd","K.Yung","V.Vunt","K.Galen"],"c":[1]},{"n":89,"q":"Shaxsning hissiy-irodaviy sohasi qaysilar?","o":["Hissiyot, iroda","Sezgi, idrok, xotira, xayol, tafakkur","Diqqat, nutq, faoliyat","Temperament, xarakter, qobiliyat"],"c":[0]},{"n":90,"q":"Shaxsning individual psixologik xususiyatlari qaysilar?","o":["Hissiyot, iroda","Sezgi, idrok, xotira, xayol, tafakkur","Diqqat, nutq, faoliyat","Temperament, xarakter, qobiliyat"],"c":[3]},{"n":91,"q":"Biror faoliyatni amalga oshirish uchun mavjud bilimlardan va malakalardan foydalana olish ___ deb ataladi?","o":["ko‘nikma","sa’i-harakat","malaka","ekistrorizasiya"],"c":[0]},{"n":92,"q":"Inson faoliyatini so‘ngi natijasining obrazi sifatida nomoyon bo‘ladigan va ehtiyojlarini amalga oshirilishi bu ___","o":["odat","maqsad","ish- harakat","motiv"],"c":[1]},{"n":93,"q":"Kishini faoliyatga undaydigan va unga mazmun baxsh etadigan kuch bu……","o":["odat","motiv","ish harakat","maqsad"],"c":[1]},{"n":94,"q":"Insongagina xos, ong bilan boshqariladigan ehtiyojlar tufayli paydo bo‘ladigan va tashqi olam bilan kishining o‘z-o‘zini bilishga, uni qayta ko‘rishga yo‘naltirilgan faolligi?","o":["faoliyat","sa’i harakat","harakat","odat"],"c":[0]},{"n":95,"q":"___ galdagi bitta oddiy vazifani bajarishga qaratilgan nisbatan tugallangan faoliyatning tarkibiy qismi.","o":["odat","ish harakat","motiv","sa’i harakat"],"c":[1]},{"n":96,"q":"Shaxsning hayotdagi barcha xatti harakatlarini nomoyon etishni tushunturuvchi kategoriya nima deb ataladi?","o":["maqsad","ish harakat","motiv","faollik"],"c":[3]},{"n":97,"q":"Tashqi olamdagi narsalarning holatini va xossalarini o‘zgartirishga qaratilgan harakat nima deb ataladi?","o":["faoliyat","tizim","sa’i harakat","ish harakat"],"c":[2]},{"n":98,"q":"___ ma’lum ijtimoiy foydali modiy yoki ma’daniy, ma’naviy mahsulot ishlab chiqarishga qaratilgan faoliyat.","o":["faollik","mehnat faoliyati","o‘qish faoliyati","o‘yin faoliyati"],"c":[1]},{"n":99,"q":"Shaxsning bilim va faoliyat usullarini egallashga hamda uni mustahkam esda saqlab qolish jarayoni bu?","o":["o‘yin faoliyati","tajriba","mehnat faoliyati","o‘qish faoliyati"],"c":[3]},{"n":100,"q":"___ faoliyat turlaridan biri bo‘lib, bunda ma’lum davr ichida shaxs sifat jihatidan o‘zgarib shakillanadi.","o":["o‘yin faoliyati","o‘qish faoliyati","mehnat faoliyati","yetakchi faoliyat"],"c":[3]},{"n":101,"q":"Tajribada tadqiqotchi ataylab o‘zgartiradigan omil qanday ataladi?","o":["Bog‘liq o‘zgaruvchi","Mustaqil o‘zgaruvchi","Nazorat qilinadigan shart","Tasodifiy xato"],"c":[1]},{"n":102,"q":"Ikki o‘qitish usuli taqqoslanganda yakuniy topshiriq nega bir xil beriladi?","o":["Natijalarni bir mezonda taqqoslash uchun","Har bir talabaning motivini aniqlash uchun","Dastlabki bilimni tenglashtirish uchun","Guruhlarni tasodifiy shakllantirish uchun"],"c":[0]},{"n":103,"q":"«Talaba uch marta qo‘l ko‘tardi» degan qayd nimani ifodalaydi?","o":["Talabaning barqaror xarakterini","Talabaning kelajakdagi niyatini","Bevosita kuzatilgan xatti-harakatni","Xatti-harakatning ichki sababini"],"c":[2]},{"n":104,"q":"Ikki ko‘rsatkich o‘rtasidagi musbat korrelatsiya nimani bildiradi?","o":["Ikki ko‘rsatkich bir xil birlikda o‘lchanganini","Har bir ishtirokchida ikkala qiymat teng ekanini","Birinchisi ikkinchisining bevosita sababi ekanini","Biri yuqori bo‘lganda ikkinchisi ham yuqoriroq bo‘lishga moyilligini"],"c":[3]},{"n":105,"q":"Test takror qo‘llanganda natijalar barqaror chiqdi. Bu qaysi sifatga dalil?","o":["Ishonchlilikka","Topshiriq murakkabligiga","Tanlanma vakilliligiga","Mazmuniy validlikka"],"c":[0]},{"n":106,"q":"Xotirani baholash testi asosan o‘qish tezligini o‘lchasa, qaysi sifat muammoli?","o":["Validlik","Takroriy o‘lchov barqarorligi","Natijani qayd etish tezligi","O‘tkazish tartibining bir xilligi"],"c":[0]},{"n":107,"q":"Qaysi psixologik yo‘nalish kuzatiladigan xulq-atvorni asosiy tadqiqot predmeti deb bilgan?","o":["Geshtalt psixologiyasi","Psixoanaliz","Gumanistik psixologiya","Bixeviorizm"],"c":[3]},{"n":108,"q":"Idrokni tushuntirishda qismlarning yaxlit tuzilishini qaysi maktab markazga qo‘ygan?","o":["Bixeviorizm","Geshtalt psixologiyasi","Psixoanaliz","Strukturalizm"],"c":[1]},{"n":109,"q":"Talaba avval zo‘riqib o‘qidi, keyin qiziqib, zo‘riqmasdan davom etdi. Maqsad saqlansa, bu qanday diqqat?","o":["Diqqatning bo‘linishi","Ixtiyoriydan keyingi diqqat","Diqqatning chalg‘ishi","Ixtiyorsiz diqqat"],"c":[1]},{"n":110,"q":"Shovqin orasidan kerakli ovozni ajratish diqqatning qaysi jihatini ko‘rsatadi?","o":["Taqsimlanishini","Ko‘lamini","Tanlovchanligini","Ko‘chishini"],"c":[2]},{"n":111,"q":"Bir daqiqalik teng oraliqlarda xatolar soni qanday o‘zgarishini kuzatish orqali nima baholanadi?","o":["Bir qarashda qamraladigan obyektlar soni","Nutqni tushunish uchun zarur lug‘at boyligi","Diqqat barqarorligining vaqt bo‘yicha o‘zgarishi","Ikki tovush orasidagi eng kichik farq"],"c":[2]},{"n":112,"q":"Ikki ishni parallel bajarganda xatolar ko‘paydi. Buni aniqlash uchun qaysi natija tayanch bo‘ladi?","o":["Talabaning ishlardan birini yoqtirish darajasi","Boshqa kursdagi talabalarning umumiy bahosi","Vazifalarda ishlatilgan belgilar soni","Har bir ishni alohida bajargandagi natija"],"c":[3]},{"n":113,"q":"Tovush sinovlarning qariyb yarmida payqaladigan eng past daraja qanday ataladi?","o":["Yuqori mutlaq chegara","Farqlash chegarasi","Quyi mutlaq chegara","Og‘riq chegarasi"],"c":[2]},{"n":114,"q":"Ikki yuk o‘rtasida seziladigan eng kichik og‘irlik tafovuti nimani bildiradi?","o":["Farqlash chegarasini","Sezgining modalligini","Sezgining davomiyligini","Quyi mutlaq chegarani"],"c":[0]},{"n":115,"q":"Ko‘zlar yumuq holda tirsakning bukilganini sezish qaysi axborotga tayanadi?","o":["Ko‘rish axborotiga","Eshitish axborotiga","Propriotseptiv axborotga","Hid bilish axborotiga"],"c":[2]},{"n":116,"q":"Xonadagi o‘zgarmas hid vaqt o‘tib kamroq sezildi. Qaysi jarayon kuzatildi?","o":["Sinesteziya","Appersepsiya","Sensibilizatsiya","Sensor adaptatsiya"],"c":[3]},{"n":117,"q":"Retseptorda ta’sir energiyasining nerv signaliga aylanishi qanday ataladi?","o":["Sensor adaptatsiya","Sensor transduksiya","Sensor integratsiya","Sensor sensibilizatsiya"],"c":[1]},{"n":118,"q":"Quyi mutlaq chegara pasaysa, o‘sha turdagi ta’sirga sezuvchanlik qanday o‘zgaradi?","o":["Pasayadi","Avval pasayib, so‘ng yo‘qoladi","O‘zgarmaydi","Ortadi"],"c":[3]},{"n":119,"q":"Bir xil notani ijro etgan dutor va skripkani eshitib ajratishda qaysi belgi muhim?","o":["Notaning yozuvdagi o‘rni","Tovushning tarqalish tezligi","Asosiy ton chastotasi","Tembr"],"c":[3]},{"n":120,"q":"Olmani rang va hidlar yig‘indisi sifatida emas, bitta meva sifatida idrok etish nimani ko‘rsatadi?","o":["Sensor adaptatsiyani","Idrokning konstantligini","Idrokning yaxlitligini","Sezgi chegarasini"],"c":[2]},{"n":121,"q":"Me’mor va rassom ayni binoning turli jihatlarini avval payqadi. Bu qaysi hodisa?","o":["Sinesteziya","Sensor adaptatsiya","Appersepsiya","Izchil obraz"],"c":[2]},{"n":122,"q":"Eshik ochilsa ham uning shakli to‘g‘ri to‘rtburchakdek ko‘rinadi. Bu qanday hodisa?","o":["Shakl konstantligi","Figura va fon almashinuvi","Rang kontrasti","Kattalik illyuziyasi"],"c":[0]},{"n":123,"q":"Ikki ma’noli tasvirda goh yuzlar, goh vaza ko‘rinadi. Nima almashadi?","o":["Obyekt va yorug‘lik manbai","Rang va yorqinlik","Masofa va yo‘nalish","Figura va fon"],"c":[3]},{"n":124,"q":"Qorong‘ida paltoni odam deb o‘ylash nega illyuziya hisoblanadi?","o":["Mavjud obyekt yanglish talqin qilingan","Oldingi obraz ataylab esga tushirilgan","Tashqi obyekt bo‘lmasa ham obraz yuzaga kelgan","Voqea uyquda kechgan"],"c":[0]},{"n":125,"q":"Uzoqlashayotgan mashina tasviri kichrayadi, ammo o‘lchami o‘zgarmagandek ko‘rinadi. Bu qaysi xususiyat?","o":["Shakl kontrasti","Rang adaptatsiyasi","Figura va fon almashinuvi","Kattalik konstantligi"],"c":[3]},{"n":126,"q":"Rasmda bir daraxt ikkinchisini qisman to‘sadi. Bu belgi nimani baholashga yordam beradi?","o":["Daraxtlarning kuzatuvchiga nisbatan yaqin-uzoqligini","Kuzatuvchining ko‘rish o‘tkirligini","Daraxtlar orasidagi aniq masofani metrda","Daraxt tanalarining haqiqiy diametrini"],"c":[0]},{"n":127,"q":"Me’mor bino qurilmasidan oldin undagi odamlar oqimini tasavvur qildi. Xayol qanday vazifa bajardi?","o":["O‘lchov natijasini qayd qilish","O‘tgan hodisani aynan tiklash","Natijani oldindan modellashtirish","Mavjud binoni bevosita idrok etish"],"c":[2]},{"n":128,"q":"Xarita asosida sayohat yo‘lini xayolan gavdalantirishda tayanch axborot nima?","o":["Yo‘l bo‘ylab bevosita harakat sezgilari","Ayni damdagi manzaraning ko‘rish tasviri","Shartli belgilar va fazoviy munosabatlar","Avval bosib o‘tilgan yo‘lning aniq xotirasi"],"c":[2]},{"n":129,"q":"Bir hikoyani o‘qigan ikki talaba qahramonni turlicha tasavvur qildi. Bunga nima sabab bo‘lishi mumkin?","o":["Tasavvur paytida matn mazmuni yo‘qolishi","Bir xil matn faqat bitta obraz hosil qilishi","Matnni o‘qish tezligi obrazni to‘liq belgilashi","Tavsifni to‘ldirishda shaxsiy tajribaning qatnashishi"],"c":[3]},{"n":130,"q":"Sportchi chiqish oldidan mashq bosqichlarini xayolan bajarib ko‘rdi. U nimani bevosita mashq qildi?","o":["Mushaklarning maksimal kuchini oshirishni","Harakatlar ketma-ketligini fikran tashkil etishni","Hakamlar bahosini oldindan aniqlashni","Jismoniy chidamlilikni to‘liq o‘lchashni"],"c":[1]},{"n":131,"q":"Talaba avval yangi obrazlar yaratdi, so‘ng ularni loyiha mezonlari asosida saraladi. Qaysi jarayonlar hamkorlik qildi?","o":["Xayol va tafakkur","Adaptatsiya va sensibilizatsiya","Sezgi va refleks","Eshitish va talaffuz"],"c":[0]},{"n":132,"q":"Muhandis tasavvur qilgan ko‘prikning amalga oshirilish imkonini qanday tekshiradi?","o":["Obrazning hissiy ta’sirini kuchaytiradi","Tasvirning yorqinligini baholaydi","Loyihani material xossalari va yuklama hisoblari bilan solishtiradi","Ko‘prik tasvirini tezroq chizadi"],"c":[2]},{"n":133,"q":"Atamani avvalgi bilim bilan bog‘lab yodlash qaysi usulga kiradi?","o":["Sensor izni saqlash","Mexanik takrorlash","Tasodifiy tanib olish","Mazmuniy kodlash"],"c":[3]},{"n":134,"q":"Variantlar ichidan ilgari o‘rganilgan javobni ajratish qaysi jarayonga ko‘proq tayanadi?","o":["Erkin esga tushirishga","Tanib olishga","Dastlabki kodlashga","Unutishga"],"c":[1]},{"n":135,"q":"Telefon raqamini yozguncha ichida takrorlash qanday vazifa bajaradi?","o":["Axborotni ma’noli toifalarga ajratadi","Avvalgi esdalikni qayta tuzadi","Axborotni qisqa muddat faol saqlaydi","Harakat ko‘nikmasini avtomatlashtiradi"],"c":[2]},{"n":136,"q":"O‘n ikki raqamni uchta tanish sanaga birlashtirish qanday strategiya?","o":["Ma’noli birliklarga guruhlash","Erkin esga tushirish","Tasodifiy kodlash","Oraliqli takrorlash"],"c":[0]},{"n":137,"q":"Yangi parol o‘rniga eski parol esga kelaverishi qaysi hodisa?","o":["Sensor adaptatsiya","Proaktiv interferensiya","Ixtiyoriy unutish","Retroaktiv interferensiya"],"c":[1]},{"n":138,"q":"Yangi she’rni yodlash avvalgisini eslashga xalaqit berdi. Bu qaysi hodisa?","o":["Oraliqli takrorlash","Tanib olish","Proaktiv interferensiya","Retroaktiv interferensiya"],"c":[3]},{"n":139,"q":"Pianinochining barmoq harakatlari ketma-ketligini ravon bajarishi qaysi xotiraga tayanadi?","o":["Epizodik xotiraga","Semantik xotiraga","Sensor xotiraga","Protseduraviy xotiraga"],"c":[3]},{"n":140,"q":"Seminardagi shaxsiy voqeani eslash va atamani ta’riflash qaysi xotira turlariga mos?","o":["Protseduraviy va sensor","Epizodik va semantik","Sensor va protseduraviy","Semantik va epizodik"],"c":[1]},{"n":141,"q":"Dalilni asos, misol va xulosaga ajratish qaysi tafakkur operatsiyasidir?","o":["Abstraksiyalash","Sintez","Umumlashtirish","Analiz"],"c":[3]},{"n":142,"q":"Alohida natijalarni yagona tushuntirish modeliga birlashtirish qanday operatsiya?","o":["Tasniflash","Sintez","Analiz","Taqqoslash"],"c":[1]},{"n":143,"q":"Uchburchaklarning rangini chetga surib, uch tomonliligini ajratish qanday amal?","o":["Konkretlashtirish","Abstraksiyalash","Ketma-ket sanash","Qismlarga ajratish"],"c":[1]},{"n":144,"q":"Bir necha kuzatuvdan umumiy qoida haqida taxmin chiqarish qanday fikr yuritish?","o":["Induksiya","Deduksiya","Analogiya","Konkretlashtirish"],"c":[0]},{"n":145,"q":"Umumiy qoidani alohida holatga tatbiq etib xulosa chiqarish qanday ataladi?","o":["Abstraksiyalash","Deduksiya","Analogiya","Induksiya"],"c":[1]},{"n":146,"q":"Bir buyumdan foydalanishning ko‘plab noodatiy usullarini topish qaysi fikrlashni talab qiladi?","o":["Divergent fikrlashni","Tayyor yechimni tanib olishni","Konvergent fikrlashni","Algoritmni aynan takrorlashni"],"c":[0]},{"n":147,"q":"Ma’ruzachi gapirishdan oldin fikrlarini ovozsiz so‘z bilan tartibladi. Bu qanday nutq?","o":["Ichki nutq","Tashqi dialogik nutq","Yozma nutq","Ovozli monolog"],"c":[0]},{"n":148,"q":"Shaxsning qiziqishlari, odatlari va fikrlash uslubining betakror uyg‘unligi qanday ataladi?","o":["Individuallik","Biologik tur","Ijtimoiy maqom","Ijtimoiy rol"],"c":[0]},{"n":149,"q":"Ikki maqsadning afzalliklarini taroziga solish irodaviy harakatning qaysi bosqichiga xos?","o":["Natijani tekshirishga","Motivlar kurashiga","Harakatni avtomatlashtirishga","Qarorni ijro etishga"],"c":[1]},{"n":150,"q":"Qaysi belgi qat’iyatni qaysarlikdan ajratadi?","o":["Avvalgi usulni har safar takrorlash","Maqsadni saqlab, samarasiz usulni o‘zgartirish","E’tirozni tekshirmay rad etish","Muqobil yo‘lni ko‘rib chiqmaslik"],"c":[1]},{"n":151,"q":"Talaba ishini mezon bilan solishtirib, dastlabki bahosini o‘zgartirdi. Bu qaysi jarayon?","o":["Identifikatsiya","O‘zini o‘zi baholash","Taqlid","Proyeksiya"],"c":[1]},{"n":152,"q":"Odam o‘zidagi nomaqbul istakni dalilsiz boshqaga nisbat berdi. Bu qanday himoya mexanizmi?","o":["Proyeksiya","Sublimatsiya","Ratsionalizatsiya","Kompensatsiya"],"c":[0]},{"n":153,"q":"Talaba qaror qabul qildi, ammo ishni boshlamadi. Qaysi bosqich hali bajarilmagan?","o":["Muqobillarni solishtirish","Qarorni ijro etish","Maqsadni anglash","Tanlov qilish"],"c":[1]},{"n":154,"q":"Talaba xatosini tahlil qilish o‘rniga muvaffaqiyatsizlikni oqlovchi sabab o‘ylab topdi. Bu qaysi mexanizmga mos?","o":["Sublimatsiyaga","Proyeksiyaga","Identifikatsiyaga","Ratsionalizatsiyaga"],"c":[3]},{"n":155,"q":"Cho‘plarda hisoblashdan xayolan hisoblashga o‘tish qanday ataladi?","o":["Adaptatsiya","Interferensiya","Interiorizatsiya","Eksteriorizatsiya"],"c":[2]},{"n":156,"q":"Muhandis fikran tuzgan yechimini ishlaydigan modelga aylantirdi. Bu qaysi jarayon?","o":["Introspeksiya","Interiorizatsiya","Eksteriorizatsiya","Identifikatsiya"],"c":[2]},{"n":157,"q":"Bir xil matn qo‘lda yoki klaviaturada yozildi. Faoliyat tuzilishida nima o‘zgardi?","o":["Topshiriqning maqsadi","Matnning mazmuni","Ko‘zlangan yakuniy natija","Harakatni bajarish usuli"],"c":[3]},{"n":158,"q":"Yangi klaviaturada tajribali kotib har bir tugmani izlay boshladi. Bu nimani ko‘rsatadi?","o":["Yozish motivi yo‘qolganini","Oldingi barcha bilim unutilganini","Kasbiy qobiliyat o‘zgarganini","Sharoit o‘zgarsa, malaka yana ongli nazoratni talab qilishi mumkinligini"],"c":[3]},{"n":159,"q":"Maqola yozish faoliyatida dalillarni saralash qanday o‘rin tutadi?","o":["Umumiy maqsadga xizmat qiladigan alohida harakat","Maqolaning yakuniy natijasi","Faoliyatni boshlatuvchi biologik ehtiyoj","Faoliyatga berilgan tashqi baho"],"c":[0]},{"n":160,"q":"Natija topshiriq shartiga solishtirilib, xato tuzatildi. Qaysi vazifa bajarildi?","o":["Motivlarni taqqoslash","Ehtiyojni anglash","Dastlabki maqsadni tanlash","Nazorat va tuzatish"],"c":[3]},{"n":161,"q":"Mashq davomida harakatning ayrim qismlari kamroq ongli kuch bilan bajarila boshladi. Bu nimaning belgisi?","o":["Motivning so‘nishi","Malakaning shakllanishi","Faoliyatning to‘xtashi","Maqsadning almashishi"],"c":[1]},{"n":162,"q":"Tinglovchi xabarni eshitdi, ammo kasbiy atamani tushunmadi. Qanday to‘siq yuzaga keldi?","o":["Semantik to‘siq","Texnik uzilish","Akustik to‘siq","Eshitish chegarasi"],"c":[0]},{"n":163,"q":"Bir jumlaning ma’nosi kinoyali ohang bilan o‘zgardi. Qaysi vosita bunga sabab bo‘ldi?","o":["Intonatsiya","Lug‘aviy tarkib","Imlo","So‘z tartibi"],"c":[0]},{"n":164,"q":"Suhbatdosh fikrini o‘z so‘zi bilan qayta ifodalab tekshirish qanday usul?","o":["Faol tinglash","Buyruq berish","Mavzuni almashtirish","Baholovchi hukm"],"c":[0]},{"n":165,"q":"Tinglovchining xabarni qanday tushunganini qaysi javob yaxshiroq ko‘rsatadi?","o":["Jim qolishi","Bosh irg‘ashi","Mazmunni o‘z so‘zi bilan bayon qilishi","Gapni darhol ma’qullashi"],"c":[2]},{"n":166,"q":"Inson suhbatdoshi uni qanday qabul qilayotganini o‘ylab ko‘rdi. Bu qaysi mexanizm?","o":["Ijtimoiy refleksiya","Empatiya","Stereotiplashtirish","Taqlid"],"c":[0]},{"n":167,"q":"Hamkasbining ranjishini tushunishga va uning hissiy holatini his etishga urinish nima?","o":["Atributsiya","Raqobat","Ishontirish","Empatiya"],"c":[3]},{"n":168,"q":"Talabalarning elektron maktub orqali fikr almashishi qaysi muloqot shakliga kiradi?","o":["Yozma, noverbal va bevosita","Og‘zaki, noverbal va vositali","Yozma, verbal va vositali","Og‘zaki, verbal va bevosita"],"c":[2]},{"n":169,"q":"Bahs natijasida tomonlar avvalgidan samaraliroq yechim topdi. Bu qanday nizo?","o":["Konstruktiv nizo","Yashirin nizo","Destruktiv nizo","Ichki shaxsiy nizo"],"c":[0]},{"n":170,"q":"Ikki talaba bir laboratoriyani talab qildi. Qaysi savol ularning asl manfaatini ochadi?","o":["«Sizga qaysi jihoz qachon kerak?»","«Kimning mavqeyi balandroq?»","«Kim bahsda yon beradi?»","«Kim birinchi talab bildirdi?»"],"c":[0]},{"n":171,"q":"Ikki tomon ham talabidan qisman voz kechib kelishdi. Bu qaysi strategiya?","o":["Bir tomonlama moslashish","Raqobat","Murosa","Chetlashish"],"c":[2]},{"n":172,"q":"Bahsda ish sifati o‘rniga hamkasbning shaxsi tanqid qilina boshladi. Nima o‘zgardi?","o":["Tomonlar umumiy mezonga keldi","Muammo yuzasidan dalillar aniqlandi","Manfaatlar o‘rtasidagi farq bartaraf etildi","Kelishmovchilik shaxslararo keskinlikka ko‘chdi"],"c":[3]},{"n":173,"q":"Muzokarada vositachining asosiy vazifasi nima?","o":["O‘z qarorini majburiy joriy etish","Tomonlarning o‘zaro kelishuv topishiga ko‘maklashish","Tomonlardan birining talabini himoyalash","Bahsda aybdorni e’lon qilish"],"c":[1]},{"n":174,"q":"Vazifalar noaniq taqsimlangani sababli nizo takrorlanmoqda. Qaysi chora bevosita sababga qaratilgan?","o":["Har ikki tomonga tanbeh berish","Vakolat va javobgarlikni aniqlashtirish","Tomonlarni vaqtincha ajratish","Yig‘ilish vaqtini qisqartirish"],"c":[1]},{"n":175,"q":"Qaysi ifoda nizoda shaxsga baho bermay, muammo oqibatini aniq ko‘rsatadi?","o":["«Siz jamoani ataylab kutdirdingiz»","«Siz ishonchsiz hamkorsiz»","«Jadval kech kelgani uchun xonani band qila olmadim»","«Siz doim mas’uliyatsiz ish tutasiz»"],"c":[2]},{"n":176,"q":"Talaba mukofotsiz ham masalani yechishni qiziqib davom ettirdi. Qaysi motivatsiya ustun?","o":["Ichki motivatsiya","Tashqi rag‘batga intilish","Jazodan qochish","Ijtimoiy bosimga bo‘ysunish"],"c":[0]},{"n":177,"q":"Bir necha soat davom etgan umumiy ko‘tarinki hissiy fon qanday ataladi?","o":["Affekt","Ehtiros","Kayfiyat","Frustratsiya"],"c":[2]},{"n":178,"q":"Birovning haqqi poymol bo‘lgani uchun norozilik bildirish qaysi yuksak hisga kiradi?","o":["Intellektual his","Estetik his","Axloqiy his","Organik sezgi"],"c":[2]},{"n":179,"q":"Hayajonni «tayyorlanishga undovchi signal» deb talqin qilish qaysi boshqaruv usuli?","o":["Vaziyatdan chekinish","Hissiy ifodani bostirish","Diqqatni boshqa obyektga burish","Kognitiv qayta baholash"],"c":[3]},{"n":180,"q":"Maqsad sari yo‘lda yengish qiyin bo‘lgan to‘siqqa uchrashdan kelib chiqqan kechinma nima?","o":["Qoniqish","Ehtiros","Empatiya","Frustratsiya"],"c":[3]},{"n":181,"q":"Bir topshiriqni biri bilim olish, ikkinchisi sovrin uchun bajardi. Ular nimasi bilan farq qiladi?","o":["Berilgan ish hajmi bilan","Ko‘zlangan vazifa mazmuni bilan","Topshiriq sharti bilan","Faoliyat motivi bilan"],"c":[3]},{"n":182,"q":"Ish sur’ati va hissiy javob jadalligidagi barqaror farqlar asosan nimani tavsiflaydi?","o":["Temperamentni","Kasbiy malakani","Bilim hajmini","Axloqiy e’tiqodni"],"c":[0]},{"n":183,"q":"Bir xil ta’sirga javobning qanchalik kuchli bo‘lishi temperamentning qaysi xususiyatidir?","o":["Faoliyat sur’ati","Ekstraversiya","Reaktivlik","Plastiklik"],"c":[2]},{"n":184,"q":"Yangi ish tartibiga oson moslashish qaysi dinamik xususiyatni bildiradi?","o":["Plastiklik","Emotsional qo‘zg‘aluvchanlik","Senzitivlik","Rigidlik"],"c":[0]},{"n":185,"q":"Klassik tavsifda vazmin va bir maromda ishlash qaysi temperamentga xos?","o":["Sangvinik","Melanxolik","Xolerik","Flegmatik"],"c":[3]},{"n":186,"q":"Pavlov talqinida kuchli, muvozanatli va harakatchan nerv tizimi qaysi temperamentga mos?","o":["Xolerik","Sangvinik","Flegmatik","Melanxolik"],"c":[1]},{"n":187,"q":"Gumoral nazariya temperament tiplari o‘rtasidagi farqni nima bilan izohlagan?","o":["O‘zlashtirilgan odatlar bilan","Ijtimoiy rollarning taqsimoti bilan","Nerv jarayonlarining harakatchanligi bilan","Tana suyuqliklarining nisbati bilan"],"c":[3]},{"n":188,"q":"Ish sur’ati turlicha ikki mutaxassis teng sifatli natijaga erishdi. Qaysi xulosa asosli?","o":["Temperament kasbiy natijani yakka o‘zi belgilaydi","Sekin ishlagan mutaxassisning qobiliyati past","Turli individual uslublar samarali bo‘lishi mumkin","Tez ishlash yuqori sifatni kafolatlaydi"],"c":[2]},{"n":189,"q":"Qaysi juftlik shaxsning boshqa odamlarga munosabatini ifodalaydi?","o":["Sinchkovlik va ishchanlik","Tejamkorlik va saranjomlik","Samimiylik va g‘amxo‘rlik","Tezkorlik va harakatchanlik"],"c":[2]},{"n":190,"q":"Vazifani sidqidildan tugatish va jihozni asrash qaysi munosabatlarni ko‘rsatadi?","o":["Mehnatga va buyumlarga","O‘ziga va tengdoshlariga","Guruhga va o‘ziga","San’atga va bilimga"],"c":[0]},{"n":191,"q":"Mas’uliyatlilikni baholash uchun qaysi kuzatuv ishonchliroq?","o":["Bir yig‘ilishga kech kelishi","Turli vaziyatlarda majburiyatlarni muntazam bajarishi","Bitta topshiriqni tez yakunlashi","Muayyan kuni ko‘tarinki yurishi"],"c":[1]},{"n":192,"q":"Ayrim xarakter xislatlarining yaqqol ifodalanishi va muayyan vaziyatlarga sezgirlik qanday ataladi?","o":["Identifikatsiya","Aksentuatsiya","Adaptatsiya","Avtomatizatsiya"],"c":[1]},{"n":193,"q":"Qaysi holat xarakter xislatini o‘tkinchi kayfiyatdan ajratishga yordam beradi?","o":["Xatti-harakatning turli vaziyatlarda barqaror takrorlanishi","Charchoqdan keyin ish sur’atining pasayishi","Bir lahzada hissiyotning kuchayishi","Tasodifiy xabardan so‘ng kayfiyat o‘zgarishi"],"c":[0]},{"n":194,"q":"Xarakterni o‘zgartirishda yangi xulq usuli qanday mustahkamlanadi?","o":["Bir martalik va’da bilan","O‘ziga yangi tip nomini berish bilan","Uni tegishli vaziyatlarda ongli va muntazam mashq qilish bilan","Boshqalarning xulqini baholash bilan"],"c":[2]},{"n":195,"q":"Talabchanlik g‘amxo‘rlik bilan uyg‘unlashganda boshqacha namoyon bo‘ladi. Bu nimani ko‘rsatadi?","o":["Xarakter faqat ish sur’atini belgilashini","Har bir xislat barcha vaziyatlarda bir xil ko‘rinishini","Xarakter xislatlarining o‘zaro bog‘liqligini","Xislatlarning bir-biridan mustaqilligini"],"c":[2]},{"n":196,"q":"Layoqatning qobiliyat rivojlanishidagi o‘rni qanday?","o":["O‘qishga bo‘lgan motivni almashtirish","Rivojlanish uchun tabiiy zamin bo‘lish","Tayyor kasbiy mahoratni ifodalash","O‘zlashtirilgan bilimni saqlash"],"c":[1]},{"n":197,"q":"Bir xil mashq sharoitida qobiliyat rivojini qaysi ko‘rsatkich yaxshiroq yoritadi?","o":["Bir martalik bahoning o‘zi","Yangi usulni egallash sur’ati va sifati","Mashqqa kelish vaqti","O‘ziga berilgan umumiy baho"],"c":[1]},{"n":198,"q":"Ikki ijrochi bir xil natijaga turli kuchli tomonlari orqali erishdi. Bu nimani ko‘rsatadi?","o":["Barcha ijrochining qobiliyat tarkibi bir xil ekanini","Faqat bitta qobiliyat natijani belgilashini","Qobiliyatlar turlicha uyg‘unlikda natija berishini","Ijro uslubi natijaga daxlsiz ekanini"],"c":[2]},{"n":199,"q":"Turli tayyorgarlikdagi ikki talabaning ballari farq qildi. Qaysi xulosaga dalil yetarli emas?","o":["Tayyorgarlik sharoitini ham o‘rganish kerak","Ayni sinov natijalari farqlangan","Qo‘shimcha vazifalar xulosani aniqlashtirishi mumkin","Farq butunlay irsiy qobiliyatga bog‘liq"],"c":[3]},{"n":200,"q":"Qobiliyatning sifat tavsifi asosan nimani ochib beradi?","o":["To‘g‘ri javoblar foizini","Natijaga xizmat qiladigan qobiliyatlarning o‘ziga xos tarkibini","Bajarish vaqtining son qiymatini","Guruhdagi ballar o‘rtachasini"],"c":[1]},{"n":201,"q":"Musiqiy ritmni farqlash qobiliyatini qaysi vazifa bevosita tekshiradi?","o":["Asar yaratilgan davrni eslash","Cholg‘u qismlarining nomini yozish","Bastakorning tarjimayi holini aytish","Ikki kuy parchasidagi ritmik tafovutni aniqlash"],"c":[3]},{"n":202,"q":"Yangi boshlovchining iqtidori baholanganda dastlabki natijaga qaysi ma’lumotni qo‘shish muhim?","o":["Bir tanlovda egallagan o‘rnini","Birinchi darsdagi taassurotini","Ta’lim imkoniyati va o‘rganish dinamikasini","Oila a’zolarining kasbini"],"c":[2]}]</script>
+<script>
+const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const LET=['A','B','C','D','E','F'];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const exBox=e=>'<div class="ex"><b>'+t('expl')+':</b> '+fmt(e)+'</div>';
+const apTag=x=>x.a?'<span class="tag apt">'+t('approx')+'</span> ':'';
+const okCls=x=>x.a?' ap':' ok';
+const fmt=s=>esc(s).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/g,'<u>$1</u>').replace(/\.{3,}|…|_{2,}/g,m=>m);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- Question bank (original data + local edits) ---------- */
+const RAW=document.getElementById('bankData').textContent;
+const ORIG=JSON.parse(RAW).map(x=>({id:String(x.n),q:x.q,o:x.o.slice(),c:x.c.slice(),e:x.e||'',a:!!x.a,u:!!x.u}));
+const BASE=new Map(ORIG.map(x=>[x.id,x]));
+function sig(s){let h=5381;for(let k=0;k<s.length;k++)h=((h<<5)+h+s.charCodeAt(k))|0;return h+':'+s.length}
+const SIG=sig(RAW);
+let BANK=[];
+function loadBank(){let items=null;try{const r=JSON.parse(store.get('ps-bank')||'null');if(r&&r.sig===SIG&&Array.isArray(r.items)&&r.items.length)items=r.items}catch(e){}
+ BANK=(items||ORIG).map((x,k)=>({id:x.id,n:k+1,q:x.q,o:x.o.slice(),c:x.c.slice(),e:x.e||'',a:!!x.a,u:!!x.u}))}
+const saveBank=()=>store.set('ps-bank',JSON.stringify({sig:SIG,items:BANK.map(({id,q,o,c,e,a,u})=>({id,q,o,c,e,a,u}))}));
+const renum=()=>BANK.forEach((x,k)=>x.n=k+1);
+loadBank();
+
+/* ---------- Translations ---------- */
+const I18N={
+en:{allSubj:'All subjects',yQuit:'Quit',yDel:'Delete',yClear:'Clear',yGo:'Continue',yRetake:'Retake',okBtn:'OK',title:'Final Test',modeC:'Mode C: Questions marked (?)',modeCd:'{0} questions whose answers are approximate. Correct answers are shown in yellow.',goQ:'Start {0} questions',mode_qmark:'Questions marked (?)',lblU:'Marked (?) in the source (included in Mode C)',expl:'Explanation',lblExp:'Explanation (optional)',approx:'Approximate answer',apNote:'Answers shown in yellow are approximate: {0} questions ({1} marked (?), {2} with a doubtful answer key).',lblAp:'The answer is approximate (shown in yellow)',lblOptOpt:'Option {0} (optional)',errOpt5:'Fill in option E before option F.',pdfDl:'Download the answer bank as PDF',bankNo:'Question {0} in the bank',subtitle:'General psychology · Final test · {0} questions',
+modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
+modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. Smart selection: questions you have not seen yet or got wrong come up more often, and questions from your last tests come up less.',range:'questions (1–{0})',goRand:'Start random test',
+instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
+back:'Back',next:'Next',finish:'Finish',quit:'Quit to menu',quitQ:'Quit this test? Progress will be lost.',pos:'Question {0} / {1}',
+unans:'Finish the test? Unanswered questions: {0}.',
+yourResult:'Your result',correct:'correct',wrong:'wrong',skipped:'skipped',newTest:'New test',retry:'Retry mistakes',
+fAll:'All',fWrong:'Wrong / skipped',fCorrect:'Correct',saved:'Result saved to your profile history.',
+outOf:'{0} out of {1}',p1:'Excellent!',p2:'Good job!',p3:'Not bad, keep practising.',p4:'Keep practising, you can do it!',
+yourAns:'Your answer',corrAns:'Correct answer',corrAnsP:'Correct answers',skip:'Skipped',nothing:'Nothing to show here.',
+mode_full:'Full test',mode_random:'Random test',mode_retry:'Retry mistakes',
+sPh:'Search in all questions and options',sRes:'{0} result(s)',sNone:'No results',sEmpty:'Nothing found. Try a shorter word.',tNum:'Number',tQ:'Question',tOpt:'Option {0}',
+welcome:'Welcome',editT:'Edit profile',newT:'New profile',setupSub:'Enter your details once. Your results will be saved on this device.',
+fName:'Full name',fGroup:'Academic group',eName:'Enter your full name.',eGroup:'Enter your academic group.',save:'Save and continue',cancel:'Cancel',
+editProfile:'Edit profile',group:'Group: {0}',attempts:'Attempts',average:'Average',best:'Best score',history:'Test history',
+hDate:'Date',hMode:'Mode',hTotal:'Total',hCorrect:'Correct',hWrong:'Wrong',hSkipped:'Skipped',hScore:'Score',noTests:'No completed tests yet.',
+clearH:'Clear history',clearQ:'Clear all test history and question statistics for this profile?',profiles:'Profiles',addProfile:'Add new profile',active:'Active',sw:'Switch',
+delQ:'Delete profile "{0}" and all of its history?',att1:'{0} attempt',attN:'{0} attempts',
+admTitle:'Admin panel',admSub:'{0} questions · {1} modified · {2} new · {3} deleted',admNote:'Changes are saved on this device only. To update the site for students, download the updated site and use it as index.html.',admBack:'Exit admin',
+addQ:'Add question',dlSite:'Download updated site',expJson:'Export JSON',impJson:'Import JSON',resetAll:'Restore original',resetAllQ:'Discard all edits and restore the original questions?',
+impQ:'Replace all questions with the file contents ({0} questions)?',impErr:'Invalid file format.',
+pinLbl:'PIN',pinEnter:'Enter',pinWrong:'Wrong PIN.',pinPh:'New PIN (4+ characters)',pinSet:'Set PIN',pinOff:'Remove PIN',pinShort:'PIN must be at least 4 characters.',pinSaved:'PIN saved.',pinRemoved:'PIN removed.',
+aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',tagMod:'Modified',tagNew:'New',ansLbl:'Answer: {0}',aFlag:'Mark for check',
+editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
+errQ:'Question text cannot be empty.',errOpt:'Fill in options A–D (E and F are optional).',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
+noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
+uz:{allSubj:'Barcha fanlar',yQuit:'Chiqish',yDel:'O‘chirish',yClear:'Tozalash',yGo:'Davom etish',yRetake:'Qayta ishlash',okBtn:'OK',title:'Yakuniy nazorat',modeC:'C rejim: (?) belgili savollar',modeCd:'Javobi taxminiy bo‘lgan {0} ta savol. To‘g‘ri javoblar sariq rangda ko‘rsatiladi.',goQ:'{0} ta savolni boshlash',mode_qmark:'(?) belgili savollar',lblU:'Manbada (?) belgili (C rejimga kiradi)',pdfDl:'Javoblar bankini PDF formatda yuklab olish',bankNo:'Bankdagi {0}-savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',approx:'Taxminiy javob',
+apNote:'Sariq rangdagi javoblar taxminiy: {0} ta savol ({1} tasi (?) belgili, {2} tasida kafedra kaliti shubhali).',lblAp:'Javobi taxminiy (sariq rangda chiqadi)',lblOptOpt:'{0} variant (ixtiyoriy)',errOpt5:'F variantdan oldin E variantni to‘ldiring.',
+subtitle:'Umumiy psixologiya · Yakuniy nazorat · {0} ta savol',
+modeA:'A rejim: To‘liq test',modeAd:'Barcha savollar asl tartibda.',goFull:'To‘liq testni boshlash',
+modeB:'B rejim: Tasodifiy test',modeBd:'Savollar sonini tanlang. Aqlli tanlov: hali ishlamagan va xato qilgan savollaringiz ko‘proq, oxirgi testlaringizdagi savollar esa kamroq tushadi.',range:'ta savol (1–{0})',goRand:'Tasodifiy testni boshlash',
+instant:'Har bir savoldan keyin to‘g‘ri javobni darhol ko‘rsatish',errCount:'1 dan {0} gacha butun son kiriting.',
+back:'Orqaga',next:'Keyingi',finish:'Yakunlash',quit:'Menyuga chiqish',quitQ:'Testdan chiqasizmi? Natijalar saqlanmaydi.',pos:'Savol {0} / {1}',
+unans:'Testni yakunlaysizmi? {0} ta savolga javob berilmagan.',
+yourResult:'Natijangiz',correct:'to‘g‘ri',wrong:'noto‘g‘ri',skipped:'o‘tkazib yuborilgan',newTest:'Yangi test',retry:'Xatolar ustida ishlash',
+fAll:'Hammasi',fWrong:'Xato va o‘tkazilganlar',fCorrect:'To‘g‘ri',saved:'Natija profil tarixiga saqlandi.',
+outOf:'{1} tadan {0} ta',p1:'A’lo!',p2:'Yaxshi!',p3:'Yomon emas, mashq qilishda davom eting.',p4:'Mashq qilishda davom eting, albatta uddalaysiz!',
+yourAns:'Sizning javobingiz',corrAns:'To‘g‘ri javob',corrAnsP:'To‘g‘ri javoblar',skip:'O‘tkazib yuborilgan',nothing:'Bu yerda hozircha hech narsa yo‘q.',
+mode_full:'To‘liq test',mode_random:'Tasodifiy test',mode_retry:'Xatolar ustida ishlash',
+sPh:'Barcha savol va variantlardan qidirish',sRes:'{0} ta natija',sNone:'Hech narsa topilmadi',sEmpty:'Hech narsa topilmadi. Qisqaroq so‘z bilan urinib ko‘ring.',tNum:'Raqam',tQ:'Savol',tOpt:'{0} variant',
+welcome:'Xush kelibsiz',editT:'Profilni tahrirlash',newT:'Yangi profil',setupSub:'Ma’lumotlaringizni bir marta kiriting. Natijalaringiz shu qurilmada saqlanadi.',
+fName:'Familiya va ism',fGroup:'Akademik guruh',eName:'Familiya va ismingizni kiriting.',eGroup:'Akademik guruhingizni kiriting.',save:'Saqlash va davom etish',cancel:'Bekor qilish',
+editProfile:'Profilni tahrirlash',group:'Guruh: {0}',attempts:'Urinishlar',average:'O‘rtacha',best:'Eng yaxshi natija',history:'Testlar tarixi',
+hDate:'Sana',hMode:'Rejim',hTotal:'Jami',hCorrect:'To‘g‘ri',hWrong:'Noto‘g‘ri',hSkipped:'O‘tkazilgan',hScore:'Natija',noTests:'Hali yakunlangan testlar yo‘q.',
+clearH:'Tarixni tozalash',clearQ:'Ushbu profilning butun test tarixi va savollar bo‘yicha statistikasi o‘chirilsinmi?',profiles:'Profillar',addProfile:'Yangi profil qo‘shish',active:'Faol',sw:'Tanlash',
+delQ:'"{0}" profili va uning butun tarixi o‘chirilsinmi?',att1:'{0} ta urinish',attN:'{0} ta urinish',
+admTitle:'Admin panel',admSub:'{0} ta savol · {1} ta o‘zgartirilgan · {2} ta yangi · {3} ta o‘chirilgan',admNote:'O‘zgarishlar faqat shu qurilmada saqlanadi. Talabalar uchun saytni yangilash uchun yangilangan saytni yuklab oling va uni index.html sifatida ishlating.',admBack:'Admin paneldan chiqish',
+addQ:'Savol qo‘shish',dlSite:'Yangilangan saytni yuklab olish',expJson:'JSON eksport',impJson:'JSON import',resetAll:'Asl holiga qaytarish',resetAllQ:'Barcha o‘zgarishlar bekor qilinib, asl savollar qaytarilsinmi?',
+impQ:'Barcha savollar fayldagilar bilan almashtirilsinmi ({0} ta savol)?',impErr:'Fayl formati noto‘g‘ri.',
+pinLbl:'PIN-kod',pinEnter:'Kirish',pinWrong:'PIN-kod noto‘g‘ri.',pinPh:'Yangi PIN-kod (kamida 4 belgi)',pinSet:'PIN o‘rnatish',pinOff:'PIN-ni olib tashlash',pinShort:'PIN-kod kamida 4 belgidan iborat bo‘lishi kerak.',pinSaved:'PIN-kod saqlandi.',pinRemoved:'PIN-kod olib tashlandi.',
+aSqPh:'Tahrirlash uchun savol va variantlarni qidirish',fMod:'O‘zgartirilganlar',fFlag:'Tekshirish uchun',tagMod:'O‘zgartirilgan',tagNew:'Yangi',ansLbl:'Javob: {0}',aFlag:'Tekshirish uchun belgilash',
+editQ:'{0}-savolni tahrirlash',newQ:'Yangi savol',lblQ:'Savol matni',lblOpt:'{0} variant',lblCorr:'To‘g‘ri',eSave:'Saqlash',eSaveNext:'Saqlash va keyingisi',eBack:'Ro‘yxatga qaytish',eDel:'Savolni o‘chirish',eReset:'Asl holiga qaytarish',eFlagT:'Tekshirish uchun belgilash',
+errQ:'Savol matni bo‘sh bo‘lishi mumkin emas.',errOpt:'A–D variantlarni to‘ldiring (E va F ixtiyoriy).',errCorr:'Kamida bitta to‘g‘ri javobni belgilang.',aSaved:'Saqlandi.',aDeleted:'Savol o‘chirildi.',aRestored:'Asl holi tiklandi.',aImported:'{0} ta savol import qilindi.',aAdded:'Savol qo‘shildi.',delQ2:'{0}-savol o‘chirilsinmi? Bu amalni ortga qaytarib bo‘lmaydi.',
+noteTitle:'Yangilanish',finishHere:'Shu yerda yakunlash',fhQ:'Shu yerda yakunlaysizmi? Natija {1} ta savoldan birinchi {0} tasi bo‘yicha hisoblanadi (oxirgi javob bergan savolingizgacha). Bu oraliqdagi javobsiz savollar o‘tkazib yuborilgan hisoblanadi.',fhNone:'Avval kamida bitta savolga javob bering.',partialNote:'Test oldinroq yakunlandi: natija {1} ta savoldan birinchi {0} tasi bo‘yicha hisoblangan.',partialTag:'qisman',aProfile:'Talaba profili',aExit:'Profildan chiqish',aSearch:'Barcha savollardan qidirish',aFMinus:'Shriftni kichraytirish',aFPlus:'Shriftni kattalashtirish',aTheme:'Mavzuni almashtirish',aDel:'Profilni o‘chirish'}
+};
+let lang=store.get('ps-lang');
+if(lang!=='en'&&lang!=='uz')lang='uz';
+const t=(k,...a)=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+function plAttempts(n){return t(n===1?'att1':'attN',n)}
+
+/* ---------- State ---------- */
+let set=[],ans=[],i=0,label='full',instant=true,filter='all',cur='start',beforeSearch='start',beforeProfile='start',lastRes=null;
+const isOk=(x,a)=>a!==null&&x.c.includes(a);
+
+/* ---------- Theme and font ---------- */
+let flipVT=null;
+$('bTheme').onclick=()=>{const root=document.documentElement,flip=()=>{const v=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',v);store.set('ps-theme',v)};
+ if(!document.startViewTransition||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return flip();
+ const b=$('bTheme').getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ root.classList.add('flip');const vt=flipVT=document.startViewTransition(flip);
+ vt.ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:600,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+ vt.finished.finally(()=>{if(flipVT===vt)root.classList.remove('flip')})};
+const SIZES=[.85,1,1.15,1.3,1.5];let si=SIZES.indexOf(parseFloat(store.get('ps-fs')));if(si<0)si=1;
+function applyFs(){document.documentElement.style.setProperty('--fs',SIZES[si]);$('fMinus').disabled=si===0;$('fPlus').disabled=si===SIZES.length-1;store.set('ps-fs',SIZES[si])}
+$('fMinus').onclick=()=>{if(si>0){si--;applyFs()}};$('fPlus').onclick=()=>{if(si<SIZES.length-1){si++;applyFs()}};applyFs();
+
+/* ---------- Navigation ---------- */
+const show=id=>{if(!me()&&id!=='setup'){openSetup(null);return}
+ ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;$('pdfLink').hidden=id!=='start'||!$('pdfLink').getAttribute('href');
+ $('bSearch').classList.toggle('on',id==='search');$('bProfile').classList.toggle('on',id==='profile');
+ $('bProfile').setAttribute('aria-label',t(id==='profile'?'aExit':'aProfile'));
+ const lock=id==='quiz'||id==='setup'||id==='admin'||id==='aedit';$('bSearch').hidden=lock;$('bProfile').hidden=lock;$('bHome').hidden=lock&&id!=='setup';
+ if(id==='start')updateWho();if(id==='profile')renderProfile();if(id==='admin')renderAdmin()};
+/* crypto-strength random number in (0,1) */
+const rand=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return(a[0]+1)/4294967297}catch(e){return Math.random()||1e-9}};
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(rand()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+
+/* ---------- Language ---------- */
+function applyLang(){
+ document.documentElement.lang=lang;document.title=t('title');$('lgTxt').textContent=lang.toUpperCase();
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
+ $('bLang').setAttribute('aria-label',lang==='uz'?'Language: Oʻzbekcha':'Language: English');
+ buildStart();
+ $('bProfile').setAttribute('aria-label',t(cur==='profile'?'aExit':'aProfile'));
+ if(cur==='start')updateWho();
+ if(cur==='quiz')render();
+ if(cur==='result'){resultText();review()}
+ if(cur==='profile')renderProfile();
+ if(cur==='search')runSearch();
+ if(cur==='setup')setupTexts();
+ if(cur==='admin')renderAdmin();
+ if(cur==='aedit')editTexts();
+ renderNote();
+}
+$('bLang').onclick=()=>{lang=lang==='uz'?'en':'uz';store.set('ps-lang',lang);applyLang()};
+
+/* ---------- Start screen ---------- */
+function buildStart(){$('cnt').max=BANK.length;$('chips').innerHTML='';
+ [10,20,30,50,100].filter(n=>n<=BANK.length).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>$('cnt').value=n;$('chips').appendChild(b)});
+ $('sub').textContent=t('subtitle',BANK.length);{const nu=BANK.filter(x=>x.u).length;$('modeQ').hidden=!nu;$('modeCd').innerHTML='<span class="sw"></span>'+esc(t('modeCd',nu));$('goQ').textContent=t('goQ',nu)}{const na=BANK.filter(x=>x.a).length;$('apNote').hidden=!na;$('apNote').innerHTML=na?'<span class="sw"></span>'+esc(t('apNote',na,BANK.filter(x=>x.u).length,na-BANK.filter(x=>x.u).length)):''}$('rng').textContent=t('range',BANK.length)}
+$('goFull').onclick=()=>begin(BANK.slice(),'full');
+$('goQ').onclick=()=>begin(BANK.filter(x=>x.u),'qmark');
+$('goRand').onclick=()=>{const n=parseInt($('cnt').value,10);
+ if(!Number.isInteger(n)||n<1||n>BANK.length){$('err').textContent=t('errCount',BANK.length);return}
+ $('err').textContent='';begin(shuffle(pickRandom(n)),'random')};
+
+/* Smart random (Mode B): weighted sampling without replacement (Efraimidis-Spirakis).
+   Unseen questions and questions often answered wrong get a higher weight;
+   questions from the student's last tests get a much lower weight. */
+function pickRandom(n){const p=me(),qs=(p&&p.qs)||{},tc=(p&&p.tc)||0;
+ return BANK.map(x=>{const s=qs[x.id];let w=4;
+  if(s){w=1+3*s.w/Math.max(1,s.s);const g=tc-s.l;if(g<1)w*=.1;else if(g<2)w*=.25;else if(g<4)w*=.5}
+  return{x,k:Math.pow(rand(),1/w)}}).sort((a,b)=>b.k-a.k).slice(0,n).map(v=>v.x)}
+function trackStats(pr,n){pr.tc=(pr.tc||0)+1;pr.qs=pr.qs||{};
+ for(let k=0;k<n;k++){const x=set[k],s=pr.qs[x.id]||(pr.qs[x.id]={s:0,w:0,l:0});s.s++;if(!isOk(x,ans[k]))s.w++;s.l=pr.tc}}
+
+/* ---------- In-page dialog ----------
+   ask(text,{yes,danger},fn): fn runs only if the user confirms. tell(text): message with one button.
+   The first sentence ending in ? or ! becomes the heading. Opening a new one cancels the previous one. */
+let dlgFn=null;
+const DLG_IC={ask:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7M12 17h.01"/>',danger:'<path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.3h.01"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/>'};
+function openDlg(text,o,fn){const d=$('dlg');
+ if(!d.showModal){if(fn){if(confirm(text))fn()}else alert(text);return}
+ closeDlg(false);
+ const m=text.match(/^([\s\S]*?[?!])\s+([\s\S]+)$/);
+ $('dlgT').textContent=m?m[1]:text;$('dlgP').textContent=m?m[2]:'';$('dlgP').hidden=!m;
+ d.className=o.danger?'danger':'';$('dlgI').innerHTML='<svg viewBox="0 0 24 24">'+DLG_IC[fn?(o.danger?'danger':'ask'):'info']+'</svg>';
+ $('dlgNo').hidden=!fn;$('dlgNo').textContent=t('cancel');$('dlgYes').textContent=t(o.yes||'okBtn');
+ dlgFn=fn;d.showModal();$(o.danger?'dlgNo':'dlgYes').focus()}
+function closeDlg(yes){const d=$('dlg'),fn=dlgFn;dlgFn=null;if(d.open)d.close();if(yes&&fn)fn()}
+const ask=(text,o,fn)=>openDlg(text,o,fn),tell=text=>openDlg(text,{},null);
+$('dlgYes').onclick=()=>closeDlg(true);$('dlgNo').onclick=()=>closeDlg(false);
+$('dlg').addEventListener('cancel',e=>{e.preventDefault();closeDlg(false)});
+$('dlg').addEventListener('close',()=>{if(!$('dlg').open)dlgFn=null});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeDlg(false)});
+$('dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault()});
+
+/* ---------- Quiz ---------- */
+/* ans[i] = original option index (0-3); the displayed letter is its position in x.ord */
+const LAST=/^(barcha javoblar|to[‘'’]?g[‘'’]?ri javob (yo|beril))/i;
+function optOrder(o){const a=shuffle(o.map((_,k)=>k)),l=k=>LAST.test(o[k]);return[...a.filter(k=>!l(k)),...a.filter(l)]}
+function begin(list,name){set=list.map(x=>({...x,ord:optOrder(x.o)}));ans=new Array(set.length).fill(null);i=0;label=name;instant=$('instant').checked;show('quiz');statBegin();
+ $('dots').innerHTML='';set.forEach((_,k)=>{const d=document.createElement('button');d.className='dot';d.textContent=k+1;d.onclick=()=>{i=k;render()};$('dots').appendChild(d)});render();window.scrollTo(0,0)}
+/* Auto-advance: after a correct answer show it briefly, then open the next question.
+   Only when answers are shown immediately (otherwise moving on would reveal that the answer was right),
+   and never past the last question. Any re-render (Back, Next, dots, keys) cancels the pending move. */
+const AUTO_MS=800,AUTO_EX_MS=2000;/* longer when an explanation is shown */let autoT=null;
+function answer(k){ans[i]=k;render();
+ {const b=$('opts').querySelector('.o[data-k="'+k+'"]');if(b)b.classList.add(instant&&!isOk(set[i],k)?'shake':'pop')}
+ if(instant&&isOk(set[i],k)&&i<set.length-1)autoT=setTimeout(()=>{if(cur==='quiz'){i++;render()}},set[i].e?AUTO_EX_MS:AUTO_MS)}
+function render(){clearTimeout(autoT);const x=set[i],a=ans[i],locked=instant&&a!==null;
+ $('mode').textContent=t('mode_'+label);$('pos').textContent=t('pos',i+1,set.length);
+ $('pb').style.width=(ans.filter(v=>v!==null).length/set.length*100)+'%';
+ $('qt').innerHTML=bnTag(x)+apTag(x)+fmt(x.q);
+ $('opts').innerHTML=x.ord.map((k,p)=>{let c='o';if(locked){if(x.c.includes(k))c+=okCls(x);else if(k===a)c+=' no'}else if(k===a)c+=' sel';
+  return `<button class="${c}" data-k="${k}" ${locked?'disabled':''}><b>${LET[p]})</b><span>${fmt(x.o[k])}</span></button>`}).join('')+(locked&&x.e?exBox(x.e):'');
+ $('opts').querySelectorAll('.o').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+ $('finishHere').disabled=ans.every(v=>v===null);$('prev').disabled=i===0;$('next').textContent=t(i===set.length-1?'finish':'next');
+ $('dots').querySelectorAll('.dot').forEach((d,k)=>{d.className='dot'+(ans[k]===null?'':instant?(isOk(set[k],ans[k])?okCls(set[k]):' no'):' a')+(k===i?' c':'')});
+ /* desktop: keep the current question's button visible in the scrollable side panel */
+ const D=$('dots'),cd=D.children[i];if(cd&&D.scrollHeight>D.clientHeight+2){const top=cd.offsetTop-D.offsetTop;if(top<D.scrollTop)D.scrollTop=top-4;else if(top+cd.offsetHeight>D.scrollTop+D.clientHeight)D.scrollTop=top+cd.offsetHeight-D.clientHeight+4}}
+function goNext(){if(i<set.length-1){i++;render();return}
+ const left=ans.filter(v=>v===null).length;
+ if(left)ask(t('unans',left),{yes:'finish'},()=>finish());else finish()}
+$('prev').onclick=()=>{if(i>0){i--;render()}};
+$('next').onclick=goNext;
+$('finishHere').onclick=finishHere;
+$('quit').onclick=()=>{ask(t('quitQ'),{yes:'yQuit',danger:true},()=>{statLeave();show('start')})};
+
+/* ---------- Result ---------- */
+function resultText(){if(!lastRes)return;const{c,w,s,p,n,saved,partial,of}=lastRes;
+ $('pct').textContent=p+'%';$('nc').textContent=c;$('nw').textContent=w;$('ns').textContent=s;
+ $('msg').textContent=t('outOf',c,n)+' · '+t(p>=86?'p1':p>=71?'p2':p>=56?'p3':'p4');
+ $('saved').textContent=saved?t('saved'):'';$('partial').textContent=partial?t('partialNote',n,of):'';$('retryW').hidden=(w+s)===0}
+let resN=0;
+function finish(limit){const n=limit||set.length;let c=0,w=0,s=0;
+ for(let k=0;k<n;k++){const a=ans[k];if(a===null)s++;else if(isOk(set[k],a))c++;else w++}
+ const p=Math.round(c/n*100),pr=me(),partial=n<set.length;let saved=false;
+ if(pr){const rec={t:Date.now(),mode:label,total:n,c,w,s,p};if(partial){rec.partial=true;rec.of=set.length}trackStats(pr,n);pr.history.push(rec);saveDB();saved=true}
+ statSend(partial?'Erta yakunlangan':'To‘liq',n,c,w,s);run=null;
+ resN=n;lastRes={c,w,s,p,n,of:set.length,partial,saved};resultText();filter='all';review();show('result');window.scrollTo(0,0)}
+function finishHere(){let last=-1;ans.forEach((a,k)=>{if(a!==null)last=k});
+ if(last<0){tell(t('fhNone'));return}
+ const n=last+1;ask(t('fhQ',n,set.length),{yes:'finish'},()=>finish(n>=set.length?0:n))}
+/* original bank number badge: shown when the order differs from the bank (random / retry) */
+const bnTag=x=>label==='full'?'':`<span class="bn" title="${t('bankNo',x.n)}">№ ${x.n}</span>`;
+function uniq(a){return a.filter((v,k)=>a.indexOf(v)===k)}
+const RC_IC={ok:'<path d="m5 12 5 5L20 7"/>',no:'<path d="M6 6l12 12M18 6 6 18"/>',skip:'<path d="M5 12h14"/>'};
+function review(){const list=set.slice(0,resN),nOk=list.filter((x,k)=>isOk(x,ans[k])).length,cnt={all:resN,w:resN-nOk,c:nOk};
+ document.querySelectorAll('.tabs .chip').forEach(b=>{const f=b.dataset.f;b.classList.toggle('on',f===filter);b.setAttribute('aria-pressed',f===filter);b.innerHTML=esc(t(b.dataset.i))+'<i>'+cnt[f]+'</i>'});
+ $('review').innerHTML=list.map((x,k)=>{const a=ans[k],ok=isOk(x,a);if(filter==='w'&&ok)return'';if(filter==='c'&&!ok)return'';
+ const corr=uniq(x.c.map(j=>x.o[j])),good=(x.a?'ap':'ok'),st=ok?'ok':a===null?'skip':'no';
+ const row=(cls,lbl,val)=>`<div class="rc-r ${cls}"><small>${t(lbl)}</small><b>${val}</b></div>`;
+ return `<article class="rc"><div class="rc-h"><span class="rc-n">${k+1}.</span>${bnTag(x)}${apTag(x)}<span class="rc-s ${ok?good:st}"><svg viewBox="0 0 24 24" aria-hidden="true">${RC_IC[st]}</svg><span>${t(ok?'correct':a===null?'skipped':'wrong')}</span></span></div>
+ <p class="rc-q">${fmt(x.q)}</p>
+ <div class="rc-a">${a===null?'':row(ok?good:'no','yourAns',fmt(x.o[a]))}${ok?'':row(good,corr.length>1?'corrAnsP':'corrAns',corr.map(fmt).join(' / '))}</div>${x.e?exBox(x.e):''}</article>`}).join('')||`<div class="empty">${t('nothing')}</div>`}
+document.querySelectorAll('.tabs .chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;review()});
+$('again').onclick=()=>show('start');
+$('retryW').onclick=()=>begin(set.filter((x,k)=>k<resN&&!isOk(x,ans[k])),'retry');
+
+/* ---------- Button effects: ripple from the touched point ---------- */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.chip,.ib,.o,.dot,.dl');
+ if(!b||b.disabled||e.button)return;
+ const r=b.getBoundingClientRect(),d=Math.hypot(r.width,r.height)*2,s=document.createElement('i');s.className='rip';
+ s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-b.clientLeft-d/2}px;top:${e.clientY-r.top-b.clientTop-d/2}px`;
+ b.appendChild(s);setTimeout(()=>s.remove(),650)});
+document.addEventListener('touchstart',()=>{},{passive:true}); /* lets :active work in iOS Safari */
+
+/* ---------- Keyboard ---------- */
+document.addEventListener('keydown',e=>{
+ if(cur!=='quiz'||$('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+ const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
+ const k=e.key;
+ if(k==='ArrowRight'){e.preventDefault();if(i<set.length-1){i++;render()}}
+ else if(k==='ArrowLeft'){e.preventDefault();if(i>0){i--;render()}}
+ else if(/^[1-6]$/.test(k)){e.preventDefault();if(instant&&ans[i]!==null)return;if(+k>set[i].ord.length)return;answer(set[i].ord[+k-1])}
+ else if(k==='Enter'&&i===set.length-1){e.preventDefault();if(document.activeElement)document.activeElement.blur();goNext()}
+});
+
+/* ---------- Profiles (localStorage) ---------- */
+let DB={profiles:[],active:null};
+try{const r=JSON.parse(store.get('ps-db')||'null');if(r&&Array.isArray(r.profiles))DB=r}catch(e){}
+DB.profiles.forEach(p=>{if(!Array.isArray(p.history))p.history=[]});
+const saveDB=()=>store.set('ps-db',JSON.stringify(DB));
+const me=()=>DB.profiles.find(p=>p.id===DB.active)||null;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ICON_TRASH='<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>';
+const ICON_USER='<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+let setupEdit=null,setupFirst=false;
+function updateWho(){const p=me();$('who').innerHTML=p?ICON_USER+'<span>'+esc(p.name)+' · '+esc(p.group)+'</span>':''}
+function setupTexts(){$('setupTitle').textContent=t(setupEdit?'editT':(setupFirst?'welcome':'newT'));$('setupSub').textContent=setupFirst?t('setupSub'):''}
+function openSetup(editId){setupEdit=editId;setupFirst=DB.profiles.length===0;
+ const p=editId?DB.profiles.find(x=>x.id===editId):null;
+ $('pName').value=p?p.name:'';$('pGroup').value=p?p.group:'';$('pErr').textContent='';
+ $('pCancel').hidden=!DB.profiles.length;
+ show('setup');setupTexts();$('pName').focus()}
+function saveSetup(){const n=$('pName').value.trim().replace(/\s+/g,' '),g=$('pGroup').value.trim();
+ if(n.length<2){$('pErr').textContent=t('eName');return}
+ if(!g){$('pErr').textContent=t('eGroup');return}
+ if(setupEdit){const p=DB.profiles.find(x=>x.id===setupEdit);p.name=n;p.group=g}
+ else{const p={id:uid(),name:n,group:g,history:[]};DB.profiles.push(p);DB.active=p.id}
+ saveDB();show(setupFirst?'start':'profile')}
+$('pSave').onclick=saveSetup;
+$('pCancel').onclick=()=>show(me()?'profile':'start');
+[$('pName'),$('pGroup')].forEach(e=>e.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();saveSetup()}}));
+$('bProfile').onclick=()=>{if(cur==='profile'){show(beforeProfile);return}beforeProfile=cur;show('profile')};
+$('pEdit').onclick=()=>openSetup(DB.active);
+$('pNew').onclick=()=>openSetup(null);
+function fmtDate(ts){const d=new Date(ts),z=n=>String(n).padStart(2,'0');return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes())}
+function modeName(m){return I18N.en['mode_'+m]?t('mode_'+m):m}
+function renderProfile(){const p=me();if(!p)return;
+ const ini=p.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+ $('pAv').textContent=ini;$('pTitle').textContent=p.name;$('pGrp').textContent=t('group',p.group);
+ const H=p.history,n=H.length;
+ $('kA').textContent=n;$('kAvg').textContent=n?Math.round(H.reduce((a,r)=>a+r.p,0)/n)+'%':'-';$('kBest').textContent=n?Math.max(...H.map(r=>r.p))+'%':'-';
+ $('hClear').hidden=!n;
+ $('hist').innerHTML=n?'<div class="sc"><table><thead><tr>'+['hDate','hMode','hTotal','hCorrect','hWrong','hSkipped','hScore'].map(k=>'<th>'+t(k)+'</th>').join('')+'</tr></thead><tbody>'+
+  H.slice().reverse().map(r=>`<tr><td>${fmtDate(r.t)}</td><td>${esc(modeName(r.mode))}${r.partial?' · '+t('partialTag'):''}</td><td>${r.partial?r.total+' / '+r.of:r.total}</td><td>${r.c}</td><td>${r.w}</td><td>${r.s}</td><td><span class="pill ${r.p>=71?'ok':r.p>=56?'mid':'no'}">${r.p}%</span></td></tr>`).join('')+'</tbody></table></div>'
+  :`<div class="card empty">${t('noTests')}</div>`;
+ $('plist').innerHTML=DB.profiles.map(q=>`<div class="prow"><div><b>${esc(q.name)}</b><span class="mu">${esc(q.group)} · ${plAttempts(q.history.length)}</span></div>
+  ${q.id===DB.active?`<span class="tag">${t('active')}</span>`:`<button class="btn sec sm" data-act="sw" data-id="${q.id}">${t('sw')}</button>`}
+  <button class="ib" style="width:36px;height:36px" data-act="del" data-id="${q.id}" aria-label="${t('aDel')}">${ICON_TRASH}</button></div>`).join('')}
+$('plist').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.dataset.id;
+ if(b.dataset.act==='sw'){DB.active=id;saveDB();renderProfile()}
+ else{const q=DB.profiles.find(x=>x.id===id);ask(t('delQ',q.name),{yes:'yDel',danger:true},()=>{
+  DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.active===id)DB.active=DB.profiles.length?DB.profiles[0].id:null;saveDB();
+  if(!DB.profiles.length){openSetup(null)}else renderProfile()})}};
+$('hClear').onclick=()=>{ask(t('clearQ'),{yes:'yClear',danger:true},()=>{const pr=me();pr.history=[];delete pr.qs;delete pr.tc;saveDB();renderProfile()})};
+
+/* ---------- Global search ---------- */
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[\u2018\u2019\u02bb\u02bc\u02b9`\u00b4]/g,"'");
+function hl(text,terms){text=plain(text);if(!terms.length)return fmt(text);const n=norm(text),r=[];
+ terms.forEach(tm=>{let p=0;while((p=n.indexOf(tm,p))>-1){r.push([p,p+tm.length]);p+=tm.length}});
+ if(!r.length)return fmt(text);r.sort((a,b)=>a[0]-b[0]);const m=[r[0].slice()];
+ for(const q of r.slice(1)){const l=m[m.length-1];if(q[0]<=l[1])l[1]=Math.max(l[1],q[1]);else m.push(q.slice())}
+ let o='',p=0;m.forEach(([s,e])=>{o+=esc(text.slice(p,s))+'<mark>'+esc(text.slice(s,e))+'</mark>';p=e});return o+esc(text.slice(p))}
+$('bSearch').onclick=()=>{if(cur==='search'){show(beforeSearch);return}beforeSearch=cur;show('search');$('sq').focus();runSearch()};
+let tmr;$('sq').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(runSearch,120)});
+function runSearch(){const raw=$('sq').value.trim();
+ if(!raw){$('sinfo').textContent='';$('slist').innerHTML='';return}
+ const terms=norm(raw).split(/\s+/).filter(Boolean),found=[];
+ BANK.forEach(x=>{const f=[['q',norm(plain(x.q))],...x.o.map((o,k)=>[k,norm(plain(o))])];
+  const all=f.map(v=>v[1]).join(' | ');
+  const num=terms.length===1&&/^\d+$/.test(terms[0])&&+terms[0]===x.n;
+  if(!num&&!terms.every(tm=>all.includes(tm)))return;
+  const hits=new Set(),where=[];f.forEach(([k,s])=>{if(terms.some(tm=>s.includes(tm)))hits.add(k)});
+  if(num)where.push(t('tNum'));if(hits.has('q'))where.push(t('tQ'));x.o.forEach((_,k)=>{if(hits.has(k))where.push(t('tOpt',LET[k]))});
+  found.push({x,hits,where})});
+ $('sinfo').textContent=found.length?t('sRes',found.length):t('sNone');
+ $('slist').innerHTML=found.length?found.map(({x,hits,where})=>`<div class="card" style="margin-bottom:10px;padding:14px 16px">
+  <div class="q" style="font-size:1.05rem">${x.n}. ${apTag(x)}${hl(x.q,terms)}</div>
+  ${x.o.map((o,k)=>`<div class="so${x.c.includes(k)?okCls(x):''}${hits.has(k)?' hit':''}"><b>${LET[k]})</b> ${hl(o,terms)}</div>`).join('')}${x.e?exBox(x.e):''}
+  <div class="mu" style="margin-top:10px">${where.map(w=>'<span class="tag">'+w+'</span>').join(' ')}</div></div>`).join(''):`<div class="empty">${t('sEmpty')}</div>`}
+
+/* ---------- Admin panel ---------- */
+const plain=s=>s.replace(/<\/?u>/g,'');
+let admUnlocked=false,admFilter='all',admEdit=-1,admFlags=[];
+try{admFlags=JSON.parse(store.get('ps-flags')||'[]')}catch(e){}
+const saveFlags=()=>store.set('ps-flags',JSON.stringify(admFlags));
+const BMARK='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+let tapN=0,tapT=0;
+$('title1').addEventListener('click',()=>{const now=Date.now();tapN=now-tapT<1500?tapN+1:1;tapT=now;if(tapN>=5){tapN=0;if(cur==='start')show('admin')}});
+function leaveAdmin(){admUnlocked=false;try{if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}catch(e){}show('start')}
+$('aExit').onclick=leaveAdmin;$('gExit').onclick=leaveAdmin;
+const pinHash=s=>sig('pin:'+s);
+function tryPin(){if(pinHash($('gIn').value)===store.get('ps-pin')){admUnlocked=true;$('gIn').value='';renderAdmin()}else $('gErr').textContent=t('pinWrong')}
+$('gGo').onclick=tryPin;$('gIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryPin()}});
+$('pinSet').onclick=()=>{const v=$('pinIn').value;if(v.length<4){$('aMsg').textContent=t('pinShort');return}store.set('ps-pin',pinHash(v));$('pinIn').value='';admUnlocked=true;renderAdmin();$('aMsg').textContent=t('pinSaved')};
+$('pinOff').onclick=()=>{store.set('ps-pin','');renderAdmin();$('aMsg').textContent=t('pinRemoved')};
+function modState(x){const b=BASE.get(x.id);if(!b)return'new';return(b.q===x.q&&b.o.join('\u0001')===x.o.join('\u0001')&&b.c.join()===x.c.join()&&(b.e||'')===(x.e||'')&&!!b.a===!!x.a&&!!b.u===!!x.u)?'':'mod'}
+function renderAdmin(){const pin=store.get('ps-pin'),gated=!!pin&&!admUnlocked;
+ $('aGate').hidden=!gated;$('aPanel').hidden=gated;if(gated){$('gErr').textContent='';return}
+ const mod=BANK.filter(x=>modState(x)==='mod').length,nw=BANK.filter(x=>modState(x)==='new').length;
+ const present=new Set(BANK.map(x=>x.id)),del=ORIG.filter(o=>!present.has(o.id)).length;
+ $('aSum').textContent=t('admSub',BANK.length,mod,nw,del);$('pinOff').hidden=!pin;
+ document.querySelectorAll('[data-af]').forEach(b=>b.classList.toggle('on',b.dataset.af===admFilter));
+ renderAList()}
+document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{admFilter=b.dataset.af;renderAdmin()});
+let atm;$('aSq').addEventListener('input',()=>{clearTimeout(atm);atm=setTimeout(renderAList,120)});
+function renderAList(){const raw=$('aSq').value.trim(),terms=raw?norm(plain(raw)).split(/\s+/).filter(Boolean):[];const out=[];
+ BANK.forEach((x,k)=>{const st=modState(x),fl=admFlags.includes(x.id);
+  if(admFilter==='mod'&&!st)return;if(admFilter==='flag'&&!fl)return;
+  if(terms.length){const all=norm(plain(x.q+' | '+x.o.join(' | ')));if(!terms.every(tm=>all.includes(tm))&&!(terms.length===1&&terms[0]===String(x.n)))return}
+  out.push(`<div class="arow" data-k="${k}"><span class="num">${x.n}</span><div class="at"><div class="aq">${esc(plain(x.q))}</div>
+  <div class="mu">${t('ansLbl',x.c.map(j=>LET[j]).join(', '))}${st==='mod'?' <span class="tag mod">'+t('tagMod')+'</span>':st==='new'?' <span class="tag nw">'+t('tagNew')+'</span>':''}</div></div>
+  <button class="ib fl${fl?' on':''}" data-flag="${k}" aria-label="${t('aFlag')}">${BMARK}</button></div>`)});
+ $('aList').innerHTML=out.join('')||`<div class="empty">${t('sNone')}</div>`}
+$('aList').onclick=e=>{const f=e.target.closest('[data-flag]');
+ if(f){const x=BANK[+f.dataset.flag];const p=admFlags.indexOf(x.id);if(p<0)admFlags.push(x.id);else admFlags.splice(p,1);saveFlags();renderAdmin();return}
+ const r=e.target.closest('.arow');if(r)openEditor(+r.dataset.k)};
+function editTexts(){$('eTitle').textContent=admEdit<0?t('newQ'):t('editQ',BANK[admEdit].n);for(let j=0;j<6;j++)$('eL'+j).textContent=t(j<4?'lblOpt':'lblOptOpt',LET[j])}
+function openEditor(k){admEdit=k;const x=k<0?{id:null,q:'',o:['','','',''],c:[],e:'',a:false,u:false}:BANK[k];
+ $('eQ').value=x.q;for(let j=0;j<6;j++){$('eO'+j).value=x.o[j]||'';$('eC'+j).checked=x.c.includes(j)}$('eE').value=x.e||'';$('eA').checked=!!x.a;$('eU').checked=!!x.u;
+ $('eErr').textContent='';$('eDel').hidden=k<0;$('eFlag').hidden=k<0;$('eSaveNext').hidden=k<0;
+ $('eReset').hidden=k<0||!BASE.has(x.id)||!modState(x);
+ $('eFlag').classList.toggle('on',k>=0&&admFlags.includes(x.id));
+ show('aedit');editTexts();window.scrollTo(0,0)}
+function flash(msg){$('aMsg').textContent=msg}
+function saveEditor(next){const q=$('eQ').value.trim(),raw=[0,1,2,3,4,5].map(j=>$('eO'+j).value.trim()),e=$('eE').value.trim(),u=$('eU').checked,a=$('eA').checked||u;
+ if(!q){$('eErr').textContent=t('errQ');return}if(raw.slice(0,4).some(v=>!v)){$('eErr').textContent=t('errOpt');return}
+ if(raw[5]&&!raw[4]){$('eErr').textContent=t('errOpt5');return}
+ const o=raw.filter((v,j)=>j<4||v),c=o.map((_,j)=>j).filter(j=>$('eC'+j).checked);if(!c.length){$('eErr').textContent=t('errCorr');return}
+ let k=admEdit,added=false;
+ if(k<0){BANK.push({id:'u'+uid(),n:0,q,o,c,e,a,u});k=BANK.length-1;added=true}else Object.assign(BANK[k],{q,o,c,e,a,u});
+ renum();saveBank();buildStart();
+ if(next&&!added&&k<BANK.length-1){openEditor(k+1);return}
+ show('admin');flash(t(added?'aAdded':'aSaved'))}
+$('eSave').onclick=()=>saveEditor(false);$('eSaveNext').onclick=()=>saveEditor(true);
+$('eBack').onclick=()=>{show('admin');flash('')};
+$('eFlag').onclick=()=>{if(admEdit<0)return;const id=BANK[admEdit].id,p=admFlags.indexOf(id);if(p<0)admFlags.push(id);else admFlags.splice(p,1);saveFlags();$('eFlag').classList.toggle('on',p<0)};
+$('eReset').onclick=()=>{const x=BANK[admEdit],b=BASE.get(x.id);Object.assign(x,{q:b.q,o:b.o.slice(),c:b.c.slice(),e:b.e||'',a:!!b.a,u:!!b.u});saveBank();show('admin');flash(t('aRestored'))};
+$('eDel').onclick=()=>{ask(t('delQ2',BANK[admEdit].n),{yes:'yDel',danger:true},()=>{BANK.splice(admEdit,1);renum();saveBank();buildStart();show('admin');flash(t('aDeleted'))})};
+$('aAdd').onclick=()=>openEditor(-1);
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function buildSite(){const json=JSON.stringify(BANK.map(({n,q,o,c,e,a,u})=>({n,q,o,c,e,a,u}))).replace(/</g,'\\u003c');
+ return PRISTINE.replace(/(<script id="bankData" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b).replace(/(<html[^>]*?)data-theme="[^"]*"/,'$1data-theme="light"')}
+$('aSite').onclick=()=>download('index.html',buildSite(),'text/html');
+$('aExp').onclick=()=>download('questions.json',JSON.stringify(BANK.map(({id,q,o,c,e,a,u})=>({id,q,o,c,e,a,u})),null,1),'application/json');
+$('aImp').onclick=()=>$('aFile').click();
+$('aFile').addEventListener('change',()=>{const f=$('aFile').files&&$('aFile').files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const a=JSON.parse(rd.result);if(!Array.isArray(a)||!a.length)throw 0;const seen=new Set();
+  const nb=a.map((x,k)=>{if(!x||typeof x.q!=='string'||!x.q.trim()||!Array.isArray(x.o)||x.o.length<2||x.o.length>6||x.o.some(v=>typeof v!=='string'||!v.trim()))throw 0;
+   let c=(Array.isArray(x.c)?x.c:[x.c]).map(Number).filter(j=>j>=0&&j<x.o.length);c=[...new Set(c)].sort();if(!c.length)throw 0;
+   let id=x.id!=null?String(x.id):'u'+uid();if(seen.has(id))id='u'+uid();seen.add(id);
+   return{id,n:k+1,q:x.q.trim(),o:x.o.map(v=>v.trim()),c,e:typeof x.e==='string'?x.e.trim():'',a:!!x.a,u:!!x.u}});
+  ask(t('impQ',nb.length),{yes:'yGo',danger:true},()=>{BANK=nb;saveBank();buildStart();renderAdmin();flash(t('aImported',nb.length))})}catch(e){flash(t('impErr'))}
+  $('aFile').value=''};rd.readAsText(f)});
+$('aRst').onclick=()=>{ask(t('resetAllQ'),{yes:'yGo',danger:true},()=>{store.set('ps-bank','');loadBank();buildStart();renderAdmin();flash(t('aRestored'))})};
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin'&&cur==='start')show('admin')});
+
+/* ---------- Update note ---------- */
+let NOTE={show:false};
+try{NOTE=JSON.parse($('noteData').textContent)}catch(e){}
+const noteKey=()=>sig(JSON.stringify(NOTE));
+function renderNote(){const el=$('siteNote'),txt=String(NOTE[lang]||NOTE.uz||NOTE.en||'').trim();
+ el.hidden=!(NOTE.show&&txt);if(el.hidden)return;
+ $('noteTitle').textContent=t('noteTitle');$('noteDate').textContent=NOTE.date||'';$('noteText').textContent=txt}
+
+/* ---------- Statistics ----------
+   One row per test goes to the Google Sheet: group, subject, mode and result. The name is not sent.
+   Rows wait in localStorage until they are delivered, so tests done offline arrive later;
+   the sheet ignores repeats of the same id. */
+let STAT={};try{STAT=JSON.parse($('statData').textContent)}catch(e){}
+const STAT_OFF=/^(localhost|127\.|\[::1\])/.test(location.hostname)&&!store.get('stat-test')||location.protocol==='file:';
+const STAT_FAN='Umumiy psixologiya',STAT_Q='ps-stat';let run=null;
+const statQ=()=>{try{const q=JSON.parse(store.get(STAT_Q)||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}};
+function statBegin(){run={id:Date.now().toString(36)+Array.from({length:10},()=>Math.floor(rand()*36).toString(36)).join(''),t:Date.now()}}
+function statSend(holat,savol,togri,xato,javobsiz){const pr=me();if(!run||!pr||!STAT.sheet||STAT_OFF||!savol)return;
+ const rejim={full:'A: To‘liq',random:'B: Tasodifiy',retry:'Xatolar ustida',mock:'C: Mock',qmark:'C: (?) savollar'}[label]||label;
+ store.set(STAT_Q,JSON.stringify(statQ().filter(x=>x.id!==run.id).concat({id:run.id,vaqt:Date.now(),fan:STAT_FAN,guruh:pr.group,rejim,savol,togri,xato,javobsiz,soniya:Math.round((Date.now()-run.t)/1000),holat}).slice(-50)));
+ statFlush()}
+/* left before the end: only the answered questions count */
+function statLeave(){if(cur!=='quiz'||!run)return;let c=0,w=0;ans.forEach((a,k)=>{if(a!==null)isOk(set[k],a)?c++:w++});statSend('Tashlab ketilgan',c+w,c,w,0)}
+function statFlush(){if(!STAT.sheet||STAT_OFF)return;
+ statQ().forEach(x=>{const body=JSON.stringify(x);
+  fetch(STAT.sheet,{method:'POST',mode:'no-cors',keepalive:true,body}).then(()=>store.set(STAT_Q,JSON.stringify(statQ().filter(y=>JSON.stringify(y)!==body))),()=>{})})}
+addEventListener('pagehide',statLeave);addEventListener('online',statFlush);
+/* page views, no cookies: goatcounter.com */
+if(STAT.goatcounter&&!STAT_OFF){window.goatcounter={path:()=>location.pathname,title:STAT_FAN};
+ const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+STAT.goatcounter+'.goatcounter.com/count';document.head.appendChild(s)}
+
+/* ---------- Init ---------- */
+if(!me()&&DB.profiles.length)DB.active=DB.profiles[0].id;
+if(me())show('start');else openSetup(null);
+applyLang();
+if(location.hash==='#admin'&&cur==='start')show('admin');
+statFlush();
+</script></body></html>
