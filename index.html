@@ -162,7 +162,6 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 .ib.fl{width:36px;height:36px;flex:none}
 .tag.mod{background:var(--nos);color:var(--no)}.tag.nw{background:var(--oks);color:var(--ok)}
 
-.ib.lg{width:auto;padding:0 12px;gap:6px;font-weight:700;font-size:.8rem}.ib.lg svg{width:18px;height:18px}
 /* Back to the shared home page: arrow, emblem, label (label hidden on phones) */
 .home{flex:none;margin-right:auto;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 10px 0 6px;color:var(--tx);font-weight:600;font-size:.95rem;white-space:nowrap;text-decoration:none;border-radius:11px;-webkit-tap-highlight-color:transparent;transition:color .2s,opacity .2s}
 .home svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--mu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease,stroke .2s}
@@ -174,7 +173,7 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 @media(max-width:620px){.home{gap:3px;padding:0 2px 0 0}.home span{display:none}}
 @media(max-width:340px){.home svg{display:none}}
 @media(min-width:1000px){.tb{padding:22px 28px 6px;margin-bottom:16px}.tb::before{inset:16px 16px 0}}
-@media(max-width:400px){.tb{gap:5px}#bLang{width:42px;padding:0}#bLang svg{display:none}}
+@media(max-width:400px){.tb{gap:5px}}
 /* unfinished test */
 .live{background:var(--acs);border-radius:14px;padding:16px;margin-top:14px}
 .live h2{margin:0}.live .mu{margin-top:2px}
@@ -242,7 +241,6 @@ a.btn{text-decoration:none}
 </style></head><body>
 <div class="tb">
 <a class="home" id="bHome" href="https://ss-diyor.github.io/finals/" data-al="allSubj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><img src="favicon.png" alt="" width="36" height="36"><span data-i="allSubj"></span></a>
-<button class="ib lg" id="bLang" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="lgTxt"></span></button>
 <button class="ib" id="bProfile" data-al="aProfile"><svg id="pUser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><svg id="pExit" viewBox="0 0 24 24"><path d="M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"></path><path d="m8 17-5-5 5-5"></path><path d="M3 12h12"></path></svg></button>
 <button class="ib" id="bSearch" data-al="aSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
 <button class="ib" id="fMinus" data-al="aFMinus"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M5 14h6"></path><path d="M16 12h6"></path></svg></button>
@@ -394,8 +392,7 @@ a.btn{text-decoration:none}
 {
   "show": false,
   "date": "",
-  "uz": "",
-  "en": ""
+  "uz": ""
 }
 </script>
 <dialog id="dlg" aria-labelledby="dlgT" aria-describedby="dlgP"><div class="dlg-b"><div class="dlg-i" id="dlgI" aria-hidden="true"></div><h2 id="dlgT"></h2><p id="dlgP"></p>
@@ -436,32 +433,6 @@ loadBank();
 
 /* ---------- Translations ---------- */
 const I18N={
-en:{allSubj:'All subjects',yQuit:'Quit',yDel:'Delete',yClear:'Clear',yGo:'Continue',yRetake:'Retake',okBtn:'OK',title:'Final Test',modeC:'Mode C: Questions marked (?)',modeCd:'{0} questions whose answers are approximate. Correct answers are shown in yellow.',goQ:'Start {0} questions',mode_qmark:'Questions marked (?)',lblU:'Marked (?) in the source (included in Mode C)',expl:'Explanation',lblExp:'Explanation (optional)',approx:'Approximate answer',apNote:'Answers shown in yellow are approximate: {0} questions ({1} marked (?), {2} with a doubtful answer key).',lblAp:'The answer is approximate (shown in yellow)',lblOptOpt:'Option {0} (optional)',errOpt5:'Fill in option E before option F.',pdfDl:'Download the answer bank as PDF',bankNo:'Question {0} in the bank',subtitle:'General psychology · Final test · {0} questions',
-modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
-modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. Smart selection: questions you have not seen yet or got wrong come up more often, and questions from your last tests come up less.',range:'questions (1–{0})',goRand:'Start random test',
-instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
-back:'Back',next:'Next',finish:'Finish',quit:'Quit to menu',quitQ:'Quit this test?',quitS:'Quit this test? Your answers are saved, so you can continue later.',liveT:'Unfinished test',liveM:'{0}: {1} of {2} answered. Saved {3}',liveGo:'Continue test',liveDel:'Delete the saved test',liveDelQ:'Delete the saved test? Your {0} of {1} answers will be lost.',liveNewQ:'Start a new test? It will replace your unfinished test ({0} of {1} answered).',yStart:'Start',pos:'Question {0} / {1}',
-unans:'Finish the test? Unanswered questions: {0}.',
-yourResult:'Your result',correct:'correct',wrong:'wrong',skipped:'skipped',newTest:'New test',retry:'Retry mistakes',
-fAll:'All',fWrong:'Wrong / skipped',fCorrect:'Correct',saved:'Result saved to your profile history.',
-outOf:'{0} out of {1}',p1:'Excellent!',p2:'Good job!',p3:'Not bad, keep practising.',p4:'Keep practising, you can do it!',
-yourAns:'Your answer',corrAns:'Correct answer',corrAnsP:'Correct answers',skip:'Skipped',nothing:'Nothing to show here.',
-mode_full:'Full test',mode_random:'Random test',mode_retry:'Retry mistakes',
-sPh:'Search in all questions and options',sRes:'{0} result(s)',sNone:'No results',sEmpty:'Nothing found. Try a shorter word.',tNum:'Number',tQ:'Question',tOpt:'Option {0}',
-welcome:'Welcome',editT:'Edit profile',newT:'New profile',setupSub:'Enter your details once. Your results will be saved on this device.',
-fName:'Full name',fGroup:'Academic group',eName:'Enter your full name.',eGroup:'Enter your academic group.',save:'Save and continue',cancel:'Cancel',
-editProfile:'Edit profile',group:'Group: {0}',attempts:'Attempts',average:'Average',best:'Best score',history:'Test history',
-hDate:'Date',hMode:'Mode',hTotal:'Total',hCorrect:'Correct',hWrong:'Wrong',hSkipped:'Skipped',hScore:'Score',noTests:'No completed tests yet.',
-clearH:'Clear history',clearQ:'Clear all test history and question statistics for this profile?',profiles:'Profiles',addProfile:'Add new profile',active:'Active',sw:'Switch',
-delQ:'Delete profile "{0}" and all of its history?',att1:'{0} attempt',attN:'{0} attempts',
-admTitle:'Admin panel',admSub:'{0} questions · {1} modified · {2} new · {3} deleted',admNote:'Changes are saved on this device only. To update the site for students, download the updated site and use it as index.html.',admBack:'Exit admin',
-addQ:'Add question',dlSite:'Download updated site',expJson:'Export JSON',impJson:'Import JSON',resetAll:'Restore original',resetAllQ:'Discard all edits and restore the original questions?',
-impQ:'Replace all questions with the file contents ({0} questions)?',impErr:'Invalid file format.',
-pinLbl:'PIN',pinEnter:'Enter',pinWrong:'Wrong PIN.',pinPh:'New PIN (4+ characters)',pinSet:'Set PIN',pinOff:'Remove PIN',pinShort:'PIN must be at least 4 characters.',pinSaved:'PIN saved.',pinRemoved:'PIN removed.',
-aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',tagMod:'Modified',tagNew:'New',ansLbl:'Answer: {0}',aFlag:'Mark for check',
-editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
-errQ:'Question text cannot be empty.',errOpt:'Fill in options A–D (E and F are optional).',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
-noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
 uz:{allSubj:'Barcha fanlar',yQuit:'Chiqish',yDel:'O‘chirish',yClear:'Tozalash',yGo:'Davom etish',yRetake:'Qayta ishlash',okBtn:'OK',title:'Yakuniy nazorat',modeC:'C rejim: (?) belgili savollar',modeCd:'Javobi taxminiy bo‘lgan {0} ta savol. To‘g‘ri javoblar sariq rangda ko‘rsatiladi.',goQ:'{0} ta savolni boshlash',mode_qmark:'(?) belgili savollar',lblU:'Manbada (?) belgili (C rejimga kiradi)',pdfDl:'Javoblar bankini PDF formatda yuklab olish',bankNo:'Bankdagi {0}-savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',approx:'Taxminiy javob',
 apNote:'Sariq rangdagi javoblar taxminiy: {0} ta savol ({1} tasi (?) belgili, {2} tasida kafedra kaliti shubhali).',lblAp:'Javobi taxminiy (sariq rangda chiqadi)',lblOptOpt:'{0} variant (ixtiyoriy)',errOpt5:'F variantdan oldin E variantni to‘ldiring.',
 subtitle:'Umumiy psixologiya · Yakuniy nazorat · {0} ta savol',
@@ -491,9 +462,7 @@ editQ:'{0}-savolni tahrirlash',newQ:'Yangi savol',lblQ:'Savol matni',lblOpt:'{0}
 errQ:'Savol matni bo‘sh bo‘lishi mumkin emas.',errOpt:'A–D variantlarni to‘ldiring (E va F ixtiyoriy).',errCorr:'Kamida bitta to‘g‘ri javobni belgilang.',aSaved:'Saqlandi.',aDeleted:'Savol o‘chirildi.',aRestored:'Asl holi tiklandi.',aImported:'{0} ta savol import qilindi.',aAdded:'Savol qo‘shildi.',delQ2:'{0}-savol o‘chirilsinmi? Bu amalni ortga qaytarib bo‘lmaydi.',
 noteTitle:'Yangilanish',finishHere:'Shu yerda yakunlash',fhQ:'Shu yerda yakunlaysizmi? Natija {1} ta savoldan birinchi {0} tasi bo‘yicha hisoblanadi (oxirgi javob bergan savolingizgacha). Bu oraliqdagi javobsiz savollar o‘tkazib yuborilgan hisoblanadi.',fhNone:'Avval kamida bitta savolga javob bering.',partialNote:'Test oldinroq yakunlandi: natija {1} ta savoldan birinchi {0} tasi bo‘yicha hisoblangan.',partialTag:'qisman',aProfile:'Talaba profili',aExit:'Profildan chiqish',aSearch:'Barcha savollardan qidirish',aFMinus:'Shriftni kichraytirish',aFPlus:'Shriftni kattalashtirish',aTheme:'Mavzuni almashtirish',aDel:'Profilni o‘chirish'}
 };
-let lang=store.get('ps-lang');
-if(lang!=='en'&&lang!=='uz')lang='uz';
-const t=(k,...a)=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const t=(k,...a)=>(I18N.uz[k]||k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 function plAttempts(n){return t(n===1?'att1':'attN',n)}
 
 /* ---------- State ---------- */
@@ -525,11 +494,10 @@ function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor
 
 /* ---------- Language ---------- */
 function applyLang(){
- document.documentElement.lang=lang;document.title=t('title');$('lgTxt').textContent=lang.toUpperCase();
+ document.title=t('title');
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
  document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
- $('bLang').setAttribute('aria-label',lang==='uz'?'Language: Oʻzbekcha':'Language: English');
  buildStart();
  $('bProfile').setAttribute('aria-label',t(cur==='profile'?'aExit':'aProfile'));
  if(cur==='start'){updateWho();renderLive()}
@@ -542,7 +510,6 @@ function applyLang(){
  if(cur==='aedit')editTexts();
  renderNote();
 }
-$('bLang').onclick=()=>{lang=lang==='uz'?'en':'uz';store.set('ps-lang',lang);applyLang()};
 
 /* ---------- Start screen ---------- */
 function buildStart(){$('cnt').max=BANK.length;$('chips').innerHTML='';
@@ -726,7 +693,7 @@ $('bProfile').onclick=()=>{if(cur==='profile'){show(beforeProfile);return}before
 $('pEdit').onclick=()=>openSetup(DB.active);
 $('pNew').onclick=()=>openSetup(null);
 function fmtDate(ts){const d=new Date(ts),z=n=>String(n).padStart(2,'0');return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes())}
-function modeName(m){return I18N.en['mode_'+m]?t('mode_'+m):m}
+function modeName(m){return I18N.uz['mode_'+m]?t('mode_'+m):m}
 function renderProfile(){const p=me();if(!p)return;
  const ini=p.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
  $('pAv').textContent=ini;$('pTitle').textContent=p.name;$('pGrp').textContent=t('group',p.group);
@@ -851,7 +818,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#admin'&&cur==='st
 let NOTE={show:false};
 try{NOTE=JSON.parse($('noteData').textContent)}catch(e){}
 const noteKey=()=>sig(JSON.stringify(NOTE));
-function renderNote(){const el=$('siteNote'),txt=String(NOTE[lang]||NOTE.uz||NOTE.en||'').trim();
+function renderNote(){const el=$('siteNote'),txt=String(NOTE.uz||'').trim();
  el.hidden=!(NOTE.show&&txt);if(el.hidden)return;
  $('noteTitle').textContent=t('noteTitle');$('noteDate').textContent=NOTE.date||'';$('noteText').textContent=txt}
 
